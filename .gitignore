@@ -1,0 +1,23 @@
+.env
+.claude/
+
+# Local tooling
+__pycache__/
+*.pyc
+
+# Vendored upstream clones -- not our code, re-vendor per data/README.md
+data/re_arc/_upstream/
+data/arc_agi_2/_upstream/
+src/_marc_reference/
+
+# Large/regenerable results and checkpoints
+results/raw/
+checkpoints/
+*.safetensors
+*.pt
+
+# Paper build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
