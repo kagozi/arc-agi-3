@@ -27,7 +27,13 @@ def get_model() -> str:
     return os.environ.get("NRP_MODEL", "qwen3")
 
 
-def complete(prompt: str, system: str, *, temperature: float = 0.0, max_tokens: int = 2048) -> str:
+def complete(prompt: str, system: str, *, temperature: float = 0.0, max_tokens: int = 8192) -> str:
+    """NRP's hosted qwen3 is a reasoning model: it spends completion tokens on
+    a hidden `reasoning` field before `content`, so max_tokens must budget for
+    both or `content` comes back None on truncation (finish_reason='length').
+    Returns '' rather than None so callers (text_to_grid) treat it as a
+    missed answer instead of crashing.
+    """
     client = get_client()
     response = client.chat.completions.create(
         model=get_model(),
@@ -38,4 +44,4 @@ def complete(prompt: str, system: str, *, temperature: float = 0.0, max_tokens: 
         temperature=temperature,
         max_tokens=max_tokens,
     )
-    return response.choices[0].message.content
+    return response.choices[0].message.content or ""
