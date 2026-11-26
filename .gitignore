@@ -7,6 +7,7 @@ __pycache__/
 
 # Vendored upstream clones -- not our code, re-vendor per data/README.md
 data/re_arc/_upstream/
+data/arc_dsl/_upstream/
 data/arc_agi_2/_upstream/
 src/_marc_reference/
 
