@@ -1,0 +1,41 @@
+# PVCs for this project's NRP jobs. Separate from agent-failure-rft's PVCs
+# (grpo-dataset-pvc, model-checkpoints-pvc, trajectory-logs-pvc) -- this is a
+# parallel research track, not sharing storage with that project. Create
+# once, ahead of any job:
+#   kubectl apply -f jobs/arc-agi2-pvc.yaml
+# Then upload this repo's code and data onto arc-agi2-code-pvc via a
+# throwaway pod + kubectl cp (same pattern agent-failure-rft uses for its
+# PVCs) -- see jobs/README.md for the exact commands.
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: arc-agi2-code-pvc
+  namespace: gnimpieba-dts-lab
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: arc-agi2-checkpoints-pvc
+  namespace: gnimpieba-dts-lab
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 30Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: arc-agi2-results-pvc
+  namespace: gnimpieba-dts-lab
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 5Gi

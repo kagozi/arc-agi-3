@@ -1,0 +1,74 @@
+# Single-task LoRA TTT smoke test -- validates the training infra path
+# (model load, per-task augmentation, LoRA fine-tune, eval, checkpoint save)
+# on ONE ARC task before committing to the full sweep. Same
+# validate-before-scale principle agent-failure-rft used before its wide
+# runs (see e.g. jobs/grpo-static-eval.yaml there for the nodeAffinity
+# profile this mirrors).
+#
+# Prereqs (see jobs/README.md for exact commands):
+#   1. kubectl apply -f jobs/arc-agi2-pvc.yaml
+#   2. Upload src/, requirements.txt, and one task JSON onto
+#      arc-agi2-code-pvc via a throwaway pod + kubectl cp.
+#   3. kubectl apply -f jobs/ttt-single-task-smoke.yaml
+#
+# Downloads Qwen2.5-7B-Instruct from the HF Hub at container start -- needs
+# egress to huggingface.co from the pod (unlike the final Kaggle submission
+# path, this NRP job is allowed internet access since it's not the Kaggle
+# scoring environment).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-ttt-single-task-smoke
+  namespace: gnimpieba-dts-lab
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: nvidia.com/gpu.memory, operator: Gt, values: ["20000"]}
+                  - {key: nvidia.com/gpu.compute.major, operator: Gt, values: ["7"]}
+      containers:
+        - name: ttt-smoke
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/ttt-smoke
+              exec > >(tee -a /results/ttt-smoke/run.log) 2>&1
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              python -u -m src.ttt.train_single_task \
+                --task_file "$TASK_FILE" \
+                --output_dir /results/ttt-smoke/"$TASK_ID" \
+                --base_model "$BASE_MODEL" \
+                --use_4bit \
+                --epochs 2 \
+                --learning_rate 5e-5
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            # Cache HF Hub downloads on the checkpoints PVC so a retry (backoffLimit)
+            # doesn't re-download the ~15GB base model.
+            - {name: HF_HOME, value: "/checkpoints/hf_cache"}
+            - {name: TASK_FILE, value: "/code/data/arc_agi_2/evaluation/0934a4d8.json"}
+            - {name: TASK_ID, value: "0934a4d8"}
+            - {name: BASE_MODEL, value: "Qwen/Qwen2.5-7B-Instruct"}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: checkpoints, mountPath: /checkpoints}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        - name: checkpoints
+          persistentVolumeClaim: {claimName: arc-agi2-checkpoints-pvc}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-results-pvc}
