@@ -1,0 +1,10 @@
+Model: qwen3
+00576224: CORRECT
+007bbfb7: CORRECT
+009d5c81: CORRECT
+00d62c1b: WRONG
+  (failed to parse a grid from model output: '')
+00dbd492: WRONG
+  (failed to parse a grid from model output: '')
+
+3/5 test pairs correct across 5 tasks.
