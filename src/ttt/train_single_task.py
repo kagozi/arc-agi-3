@@ -39,7 +39,7 @@ def load_model_and_tokenizer(base_model: str, *, use_4bit: bool):
     model = AutoModelForCausalLM.from_pretrained(
         base_model,
         quantization_config=quant_config,
-        torch_dtype=torch.bfloat16,
+        dtype=torch.bfloat16,
         device_map="auto",
     )
     lora_config = LoraConfig(
@@ -130,6 +130,14 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--learning_rate", type=float, default=5e-5)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument(
+        "--max_new_tokens", type=int, default=2048,
+        help="Generation budget for eval. Keep small for the smoke test -- "
+        "large ARC-AGI-2 grids (e.g. 30x30) can OOM a >20GB GPU at 2048 "
+        "combined with a long serialized prompt; this needs real tuning "
+        "(or a smaller/quantized footprint) before running the full sweep "
+        "on the hardest tasks.",
+    )
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)
@@ -139,12 +147,12 @@ def main() -> None:
 
     model, tokenizer = load_model_and_tokenizer(args.base_model, use_4bit=args.use_4bit)
 
-    baseline = evaluate_task(task, model, tokenizer)
+    baseline = evaluate_task(task, model, tokenizer, max_new_tokens=args.max_new_tokens)
     print(f"Baseline (pre-TTT): {baseline['n_correct']}/{baseline['n_test']}")
 
     train_one_task(task, model, tokenizer, epochs=args.epochs, learning_rate=args.learning_rate, seed=args.seed)
 
-    after_ttt = evaluate_task(task, model, tokenizer)
+    after_ttt = evaluate_task(task, model, tokenizer, max_new_tokens=args.max_new_tokens)
     print(f"After TTT: {after_ttt['n_correct']}/{after_ttt['n_test']}")
 
     model.save_pretrained(output_dir / "adapter")

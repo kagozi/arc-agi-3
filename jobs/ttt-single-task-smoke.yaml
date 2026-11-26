@@ -49,14 +49,22 @@ spec:
                 --base_model "$BASE_MODEL" \
                 --use_4bit \
                 --epochs 2 \
-                --learning_rate 5e-5
+                --learning_rate 5e-5 \
+                --max_new_tokens 512
           env:
             - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
             # Cache HF Hub downloads on the checkpoints PVC so a retry (backoffLimit)
             # doesn't re-download the ~15GB base model.
             - {name: HF_HOME, value: "/checkpoints/hf_cache"}
-            - {name: TASK_FILE, value: "/code/data/arc_agi_2/evaluation/0934a4d8.json"}
-            - {name: TASK_ID, value: "0934a4d8"}
+            # eee78d87: smallest-grid eval task (6x6 in, 16x16 out) per
+            # annotations/arc_agi2_eval_annotations.csv -- picked specifically
+            # to keep this a cheap plumbing smoke test. The first attempt
+            # defaulted to 0934a4d8 (30x30 grids) and OOM'd a 23GB GPU during
+            # eval's model.generate(max_new_tokens=2048) -- memory tuning for
+            # the hardest tasks is a separate problem for the real sweep, not
+            # this smoke test's job.
+            - {name: TASK_FILE, value: "/code/data/arc_agi_2/evaluation/eee78d87.json"}
+            - {name: TASK_ID, value: "eee78d87"}
             - {name: BASE_MODEL, value: "Qwen/Qwen2.5-7B-Instruct"}
           resources:
             requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
