@@ -1,310 +1,508 @@
 {
-  "007bbfb7": {
+  "0d3d703e": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 7
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "program_depth": 4
   },
-  "05269061": {
+  "1e0a9b12": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      2,
+      8,
+      9
+    ],
+    "program_depth": 3
+  },
+  "2013d3e2": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
+    "grid_checkpoint_steps": [
+      27,
+      28,
+      29
+    ],
+    "program_depth": 3
+  },
+  "27a28665": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      27,
+      30,
+      39
+    ],
+    "program_depth": 3
+  },
+  "2bee17df": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      1,
+      13,
+      14,
+      15,
+      16,
+      21
+    ],
+    "program_depth": 6
+  },
+  "3906de3d": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      6,
+      18,
+      27,
+      28,
+      29,
+      31,
+      32,
+      33,
+      34,
+      35,
+      37,
+      39,
+      41
+    ],
     "program_depth": 13
   },
-  "29ec7d0e": {
-    "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "colorfilter",
-      "partition"
+  "3af2c5a8": {
+    "context_dependent_heuristic": false,
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4
     ],
-    "program_depth": 26
+    "program_depth": 4
   },
-  "3631a71a": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 13
-  },
-  "363442ee": {
+  "3bd67248": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "ofcolor"
+    "grid_checkpoint_steps": [
+      18,
+      23,
+      25,
+      26,
+      28,
+      35,
+      36,
+      37,
+      38
     ],
-    "program_depth": 7
+    "program_depth": 9
   },
-  "3bdb4ada": {
+  "46442a0e": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 19
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "program_depth": 6
   },
-  "40853293": {
+  "46f33fce": {
+    "context_dependent_heuristic": false,
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "program_depth": 4
+  },
+  "49d1d64f": {
+    "context_dependent_heuristic": false,
+    "grid_checkpoint_steps": [
+      4,
+      8,
+      10,
+      12,
+      14,
+      15
+    ],
+    "program_depth": 6
+  },
+  "4be741c5": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "mfilter",
-      "partition"
+    "grid_checkpoint_steps": [
+      9,
+      10,
+      11,
+      12
     ],
-    "program_depth": 7
-  },
-  "41e4d17e": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 5
-  },
-  "496994bd": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 7
-  },
-  "54d82841": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 8
+    "program_depth": 4
   },
   "54d9e175": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "sizefilter"
+    "grid_checkpoint_steps": [
+      5,
+      6,
+      15
     ],
-    "program_depth": 10
+    "program_depth": 3
   },
-  "5582e5ca": {
-    "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "mostcolor"
-    ],
-    "program_depth": 2
-  },
-  "60b61512": {
+  "5bd6f4ac": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3
+    ],
     "program_depth": 3
   },
   "62c24649": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "program_depth": 4
+  },
+  "67e8384a": {
+    "context_dependent_heuristic": false,
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
     "program_depth": 4
   },
   "6e82a1ae": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 9
-  },
-  "6f8cd79b": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "mfilter"
+    "grid_checkpoint_steps": [
+      8,
+      9,
+      10
     ],
-    "program_depth": 5
+    "program_depth": 3
   },
-  "72ca375d": {
+  "73251a56": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "extract",
-      "first"
+    "grid_checkpoint_steps": [
+      46,
+      47,
+      58
     ],
-    "program_depth": 9
+    "program_depth": 3
   },
-  "75b8110e": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 15
-  },
-  "83302e8f": {
+  "7f4411dc": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "colorfilter",
-      "sfilter"
+    "grid_checkpoint_steps": [
+      5,
+      11,
+      15
     ],
-    "program_depth": 10
+    "program_depth": 3
   },
-  "8be77c9e": {
+  "7fe24cdd": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 2
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "program_depth": 6
+  },
+  "855e0971": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      7,
+      30,
+      31
+    ],
+    "program_depth": 3
   },
   "8d5021e8": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
     "program_depth": 6
   },
-  "91714a58": {
+  "8e5a5113": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "argmax",
-      "mostcolor",
-      "sfilter"
+    "grid_checkpoint_steps": [
+      4,
+      9,
+      10,
+      13,
+      41,
+      42
     ],
-    "program_depth": 14
+    "program_depth": 6
   },
-  "941d9a10": {
+  "94f9d214": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "colorfilter"
+    "grid_checkpoint_steps": [
+      12,
+      13,
+      19,
+      23
     ],
-    "program_depth": 15
+    "program_depth": 4
   },
   "95990924": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 10
-  },
-  "963e52fc": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 16
-  },
-  "99fa7670": {
-    "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "first",
-      "order"
+    "grid_checkpoint_steps": [
+      10,
+      11,
+      12,
+      13
     ],
-    "program_depth": 24
+    "program_depth": 4
   },
-  "a3df8b1e": {
+  "99b1bc43": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "first",
-      "ofcolor"
+    "grid_checkpoint_steps": [
+      7,
+      8,
+      14,
+      20
     ],
-    "program_depth": 21
+    "program_depth": 4
   },
-  "aedd82e4": {
+  "9d9215db": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "colorfilter",
-      "sizefilter"
+    "grid_checkpoint_steps": [
+      1,
+      4,
+      7,
+      8,
+      14,
+      48
     ],
-    "program_depth": 5
+    "program_depth": 6
   },
-  "b775ac94": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 57
+  "9f236235": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      5,
+      6,
+      16,
+      17
+    ],
+    "program_depth": 4
+  },
+  "a61f2674": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      5,
+      6,
+      7
+    ],
+    "program_depth": 3
+  },
+  "a65b410d": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      23,
+      39,
+      42,
+      43
+    ],
+    "program_depth": 4
+  },
+  "b0c4d837": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      29,
+      35,
+      38,
+      41,
+      42,
+      43,
+      44
+    ],
+    "program_depth": 7
+  },
+  "b6afb2da": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      10,
+      12,
+      14
+    ],
+    "program_depth": 3
   },
   "b8825c91": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      14
+    ],
     "program_depth": 9
   },
-  "bb43febb": {
+  "b8cdaf2b": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "colorfilter"
-    ],
-    "program_depth": 5
-  },
-  "c59eb873": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 1
-  },
-  "c909285e": {
-    "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "leastcolor",
-      "ofcolor"
+    "grid_checkpoint_steps": [
+      12,
+      20,
+      21
     ],
     "program_depth": 3
   },
   "cdecee7f": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "order"
+    "grid_checkpoint_steps": [
+      13,
+      14,
+      18,
+      19,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
     ],
-    "program_depth": 21
+    "program_depth": 11
   },
-  "ce602527": {
+  "ce4f8723": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "argmax",
-      "fgpartition",
-      "last",
-      "order"
+    "grid_checkpoint_steps": [
+      7,
+      8,
+      14,
+      22
     ],
-    "program_depth": 14
+    "program_depth": 4
   },
-  "d06dbe63": {
+  "cf98881b": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "center",
-      "ofcolor"
-    ],
-    "program_depth": 23
-  },
-  "d22278a0": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 35
-  },
-  "dbc1a6ce": {
-    "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "mfilter",
-      "ofcolor"
+    "grid_checkpoint_steps": [
+      7,
+      10,
+      14,
+      24,
+      28,
+      29,
+      30
     ],
     "program_depth": 7
   },
-  "dc0a314f": {
+  "d9f24cd1": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "ofcolor"
+    "grid_checkpoint_steps": [
+      18,
+      20,
+      32,
+      43,
+      45,
+      46
     ],
-    "program_depth": 10
-  },
-  "ddf7fa4f": {
-    "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "colorfilter",
-      "sfilter",
-      "sizefilter"
-    ],
-    "program_depth": 10
-  },
-  "e3497940": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
     "program_depth": 6
   },
-  "e509e548": {
+  "e3497940": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "mfilter"
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      6,
+      13
     ],
-    "program_depth": 13
+    "program_depth": 5
   },
   "e50d258f": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "argmax"
+    "grid_checkpoint_steps": [
+      6,
+      7,
+      11
     ],
-    "program_depth": 8
+    "program_depth": 3
+  },
+  "e8593010": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      6,
+      8,
+      10
+    ],
+    "program_depth": 3
   },
   "eb5a1d5d": {
     "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 9
-  },
-  "f1cefba8": {
-    "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "first",
-      "leastcolor",
-      "matcher",
-      "ofcolor",
-      "other",
-      "palette",
-      "sfilter"
+    "grid_checkpoint_steps": [
+      2,
+      3,
+      7,
+      8,
+      9
     ],
-    "program_depth": 30
+    "program_depth": 5
   },
-  "fafffa47": {
+  "f15e1fac": {
     "context_dependent_heuristic": true,
-    "context_primitives_used": [
-      "ofcolor"
+    "grid_checkpoint_steps": [
+      11,
+      20,
+      32,
+      50,
+      51,
+      52,
+      53
     ],
-    "program_depth": 8
+    "program_depth": 7
   },
-  "fcc82909": {
-    "context_dependent_heuristic": false,
-    "context_primitives_used": [],
-    "program_depth": 9
+  "f25ffba3": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      1,
+      4,
+      9,
+      16,
+      17
+    ],
+    "program_depth": 5
+  },
+  "f8a8fe49": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      7,
+      13,
+      16,
+      17,
+      18,
+      19,
+      21,
+      22,
+      27,
+      39,
+      40
+    ],
+    "program_depth": 11
+  },
+  "ff805c23": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      8,
+      40,
+      42
+    ],
+    "program_depth": 3
   }
 }

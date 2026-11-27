@@ -29,7 +29,13 @@ def get_client(*, timeout: float = DEFAULT_TIMEOUT_S) -> OpenAI:
     # sat blocked on one call for 25+ minutes with zero CPU progress before
     # being killed). Bound it so a slow/stuck call surfaces as a catchable
     # timeout instead of hanging the whole sweep.
-    return OpenAI(base_url=base_url, api_key=api_key, timeout=timeout)
+    #
+    # max_retries=0: also confirmed empirically -- the client's default
+    # retry-on-timeout behavior means a single stuck call actually costs
+    # up to (max_retries + 1) x timeout before raising (we saw 6+ minutes
+    # against a 180s timeout). One honest failure, fast, beats three
+    # retries of a call that was never going to succeed.
+    return OpenAI(base_url=base_url, api_key=api_key, timeout=timeout, max_retries=0)
 
 
 def get_model() -> str:

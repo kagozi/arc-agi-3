@@ -80,6 +80,31 @@ def generate_fresh_input(task_id: str, *, diff_lb: float = 0.0, diff_ub: float =
     return gen_fn(diff_lb, diff_ub)
 
 
+def build_depth_task(
+    task_id: str, depth: int, *, n_demo: int = 3, seed: int = 0
+) -> dict:
+    """Builds one ARC-style task dict ({"train": [...n_demo pairs...],
+    "test": [...1 pair...]}) at a fixed composition depth, by truncating
+    verify_<task_id> to `depth` steps and running it on n_demo+1 freshly
+    generated inputs. This -- not build_depth_ladder's per-instance lists
+    -- is what experiments/depth_sweep.py feeds into the harness/TTT code,
+    since those expect a single task with train demonstrations + a held-
+    out test, not a flat list of (input, output) pairs at one depth."""
+    assigns = _parse_solver_body(task_id)
+    if not (1 <= depth <= len(assigns)):
+        raise ValueError(f"depth {depth} out of range for {task_id} (1..{len(assigns)})")
+    dsl_ns = _dsl_namespace()
+    fn = build_truncated_fn(assigns, depth, dsl_ns)
+
+    pairs = []
+    for i in range(n_demo + 1):
+        grid = generate_fresh_input(task_id)["input"]
+        output = _to_list(fn(grid))
+        pairs.append({"input": _to_list(grid), "output": output})
+
+    return {"train": pairs[:n_demo], "test": [pairs[n_demo]]}
+
+
 def build_depth_ladder(task_id: str, *, n_instances: int = 5, seed: int = 0) -> dict[int, list[dict]]:
     """Returns {depth: [{"input": Grid, "output": Grid}, ...]} for every
     depth 1..full_depth, using the SAME n_instances fresh inputs at every
