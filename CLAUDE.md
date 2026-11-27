@@ -69,17 +69,35 @@ for fast zero-shot baseline iteration before spinning up GPU training jobs.
 ## Experimental design (two-layer substrate)
 
 1. **Controlled layer — ARC-AGI-1 + RE-ARC** (vendored in `data/re_arc/`,
-   `src/dsl` per README there — `michaelhodel/re-arc` and
+   `data/arc_dsl/` per `data/README.md` — `michaelhodel/re-arc` and
    `michaelhodel/arc-dsl`). Verified ground-truth DSL programs + procedural
-   generators for all 400 ARC-AGI-1 training tasks. Used to build:
-   - **Depth-ladder variants**: truncate/recombine a task's known primitive
-     chain at depth 1..N, guaranteed-valid ground truth via the task's
-     verifier.
-   - **Context-shuffle variants**: permute which symbol/color triggers which
-     sub-rule between train and test pairs, to probe context-dependent
-     rebinding failure directly.
-   - ~40-60 selected tasks, compositional depth ≥ 3 (filtered via Hodel's own
-     difficulty metrics).
+   generators for all 400 ARC-AGI-1 training tasks. Built in `src/perturb/`:
+   - **Depth-ladder variants** (`ladder.py`): truncate RE-ARC's own
+     `verify_<id>` program (NOT arc-dsl's `solve_<id>` — found empirically
+     that some `solve_<id>` hardcode the original ARC-AGI-1 instance's fixed
+     dimensions and silently break on RE-ARC's size-randomized generated
+     inputs) at each step, execute against freshly-generated inputs.
+   - **Real depth metric, found empirically**: most DSL programs spend most
+     steps building non-grid intermediate values (indices sets, objects) and
+     only materialize a grid in the final step or two. Raw assignment-line
+     count is NOT usable depth — `usable_depth.py` computes the actual
+     count of grid-valid truncation checkpoints per task (checked for
+     stability across 3 sample inputs), across all 400 tasks: 175/398 have
+     usable_depth ≥ 3. `select_tasks.py` selects on this corrected metric.
+   - **Context-dependence heuristic** (`depth.py`): flags a task if its
+     verifier calls a content-selecting DSL primitive (`argmax`, `objects`,
+     `mostcolor`, etc. — see `CONTEXT_DEPENDENT_PRIMITIVES`), as opposed to a
+     fixed structural transform. A heuristic, not human annotation — spot-
+     checked against manual characterizations of a few tasks (passed).
+   - Current selection: **46 tasks**, usable depth 3-13, 32/46
+     context-dependent, all correctness-validated against `verify_<id>`'s
+     own generator ground truth (`validate_ladder.py`).
+   - **Context-shuffle variants**: not yet built as a separate mechanism —
+     RE-ARC's own generator randomization already varies which symbol/color
+     satisfies any content-dependent selection per instance, so drawing
+     fresh generated instances (rather than reusing the original official
+     train/test pairs) may already serve this purpose. Revisit before
+     assuming a bespoke shuffle generator is still needed.
 
 2. **External validation layer — ARC-AGI-2 public eval set** (vendored in
    `data/arc_agi_2/`, from `arcprize/ARC-AGI-2`, 120 public eval tasks, no
