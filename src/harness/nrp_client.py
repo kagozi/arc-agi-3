@@ -11,7 +11,10 @@ from openai import OpenAI
 load_dotenv()
 
 
-def get_client() -> OpenAI:
+DEFAULT_TIMEOUT_S = 180.0
+
+
+def get_client(*, timeout: float = DEFAULT_TIMEOUT_S) -> OpenAI:
     base_url = os.environ.get("NRP_API_BASE")
     api_key = os.environ.get("NRP_API_KEY")
     if not base_url or not api_key:
@@ -20,7 +23,13 @@ def get_client() -> OpenAI:
             "file in the repo root, see .env.example) before calling the "
             "NRP-hosted endpoint."
         )
-    return OpenAI(base_url=base_url, api_key=api_key)
+    # Without an explicit timeout, a huge prompt (e.g. a task with multiple
+    # 30x30 train-pair grids) on NRP's hosted reasoning model can hang the
+    # underlying request indefinitely -- confirmed empirically (a sweep run
+    # sat blocked on one call for 25+ minutes with zero CPU progress before
+    # being killed). Bound it so a slow/stuck call surfaces as a catchable
+    # timeout instead of hanging the whole sweep.
+    return OpenAI(base_url=base_url, api_key=api_key, timeout=timeout)
 
 
 def get_model() -> str:

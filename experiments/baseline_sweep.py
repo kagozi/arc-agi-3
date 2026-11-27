@@ -30,8 +30,9 @@ def load_annotated_tasks() -> list[dict]:
 
 def run() -> None:
     annotated = load_annotated_tasks()
-    print(f"Model: {get_model()}")
-    print(f"Running baseline on {len(annotated)} annotated tasks")
+    print(f"Model: {get_model()}", flush=True)
+    print(f"Running baseline on {len(annotated)} annotated tasks", flush=True)
+    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
 
     results = []
     for row in annotated:
@@ -40,10 +41,15 @@ def run() -> None:
         for test_idx, test_pair in enumerate(task["test"]):
             prompt = build_task_prompt(task["train"], test_pair["input"])
             start = time.monotonic()
-            raw = complete(prompt, SYSTEM_PROMPT)
+            error = None
+            try:
+                raw = complete(prompt, SYSTEM_PROMPT)
+            except Exception as e:  # noqa: BLE001 -- a stuck/huge-prompt call must not kill the sweep
+                raw = ""
+                error = f"{type(e).__name__}: {e}"
             elapsed = time.monotonic() - start
-            predicted = text_to_grid(raw)
-            correct = score_task([predicted], test_pair["output"])
+            predicted = None if error else text_to_grid(raw)
+            correct = False if error else score_task([predicted], test_pair["output"])
             results.append(
                 {
                     "task_id": task_id,
@@ -53,15 +59,16 @@ def run() -> None:
                     "correct": correct,
                     "parsed_grid": predicted is not None,
                     "elapsed_s": round(elapsed, 1),
+                    "error": error,
                     "raw_completion_excerpt": raw[:300],
                 }
             )
-            status = "CORRECT" if correct else "WRONG"
-            print(f"{task_id} (depth={row['depth_bucket']}, ctx={row['context_dependent']}): {status} ({elapsed:.1f}s)")
+            status = f"ERROR ({error})" if error else ("CORRECT" if correct else "WRONG")
+            print(f"{task_id} (depth={row['depth_bucket']}, ctx={row['context_dependent']}): {status} ({elapsed:.1f}s)", flush=True)
+            # Write after every task, not just at the end -- a slow/killed run shouldn't lose progress.
+            RESULTS_PATH.write_text(json.dumps(results, indent=2))
 
-    RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    RESULTS_PATH.write_text(json.dumps(results, indent=2))
-    print(f"\nWrote {len(results)} results to {RESULTS_PATH}")
+    print(f"\nWrote {len(results)} results to {RESULTS_PATH}", flush=True)
     summarize(results)
 
 
