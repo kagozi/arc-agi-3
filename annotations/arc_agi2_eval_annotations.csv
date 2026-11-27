@@ -14,8 +14,8 @@ task_id,n_train_pairs,max_input_cells,depth_bucket,context_dependent,notes,annot
 21897d95,4,192,,,,
 221dfab4,2,638,4,yes,"Noisy field of colored blob clusters on a background color, plus a small legend-like marker shape elsewhere in the grid (e.g. a run of a distinct color whose length/size encodes a selection criterion). Clusters matching the legend's size/shape get recolored to a new color; others are left untouched. The legend differs per instance, so the matching criterion must be re-derived each time -- locate clusters, measure each, read the legend, compare, conditionally recolor.",claude-seed-pass-1
 247ef758,3,216,4,yes,"A bordered box with colored marker teeth sticking in from two opposite sides. Output draws a connecting glyph inside the box between same-row (or otherwise paired) teeth from each side, shaped/colored according to that pair's identity and offset. Which teeth pair with which, and what gets drawn, depends entirely on per-instance marker positions/colors -- a relational matching + drawing rule re-evaluated fresh each time.",claude-seed-pass-1
-269e22fb,5,156,,,,
-271d71e2,3,289,,,,
+269e22fb,5,156,4,no,"Fractal/recursive self-tiling of a connected maze-like shape (same family as the classic 007bbfb7 fractal task, but with a connected path shape instead of isolated dots): every foreground cell of the shape gets replaced by a scaled copy of the whole shape itself, recursively. Same uniform recursive rule applied regardless of instance -- not flagging context-dependent, matching the earlier 007bbfb7-style classification.",claude-seed-pass-1
+271d71e2,3,289,4,yes,"Grid divided into bordered box compartments, each holding a small colored pattern; one or more boxes contain a local anomaly (a cell that breaks an otherwise-symmetric/repeating pattern within that box) which gets repaired. The overall box layout also appears to get reordered/compacted based on which boxes had anomalies. Moderate confidence on the exact reordering mechanism -- flagged for a second pass -- but the per-box anomaly location and repair target clearly vary per instance.",claude-seed-pass-1
 28a6681f,3,100,,,,
 291dc1e1,4,224,,,,
 2b83f449,2,247,,,,
