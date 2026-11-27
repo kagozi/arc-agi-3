@@ -1,0 +1,13 @@
+[
+  {
+    "task_id": "0934a4d8",
+    "test_idx": 0,
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.6,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  }
+]
