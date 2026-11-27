@@ -1,9 +1,15 @@
 .env
 .claude/
+.DS_Store
 
 # Local tooling
 __pycache__/
 *.pyc
+
+# Third-party Kaggle notebooks downloaded for reference (e.g. competitor
+# submissions found while researching) -- not ours to redistribute without
+# checking license/permission, keep local-only.
+notebooks/arc2-demo-duck-xkbl4-final.ipynb
 
 # Vendored upstream clones -- not our code, re-vendor per data/README.md
 data/re_arc/_upstream/

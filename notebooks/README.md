@@ -40,3 +40,24 @@ generator script, kept so edits are reviewable as a diff instead of raw
   small default model/task are specifically chosen to avoid that, but if
   you swap in `Qwen2.5-7B-Instruct` or a bigger task, budget GPU memory
   accordingly.
+
+## Reference pattern for a future real competition submission notebook
+
+Inspected a competitor's actual Kaggle submission notebook (Tufa Labs'
+"TAAF" deployment harness, kept locally for reference only --
+`arc2-demo-duck-xkbl4-final.ipynb`, gitignored, not ours to redistribute).
+It contains no solving logic at all (that's packaged privately in a
+separate attached dataset) -- it's purely a deployment shim. Two patterns
+from it are worth re-deriving ourselves (not copying) if we ever build a
+real ARC Prize submission notebook, since this walkthrough notebook
+deliberately doesn't need either of them:
+
+- **Graceful wall-clock shutdown**: stop the solver and write
+  `submission.json` some buffer before Kaggle's hard runtime limit, rather
+  than risk a hard kill -- an ERROR'd run isn't scored at all, so letting
+  the kernel get killed can only ever destroy a run that would have
+  finished in time.
+- **Robust dataset-mount-path probing**: Kaggle mounts attached datasets at
+  slightly different paths depending on owner/slug collisions and whether
+  it's a dataset vs. a utility-script attachment -- probe multiple
+  candidate paths rather than hardcoding one.
