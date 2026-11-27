@@ -12,8 +12,8 @@ task_id,n_train_pairs,max_input_cells,depth_bucket,context_dependent,notes,annot
 20270e3b,4,91,4,yes,"Grids mix a 4/1 textured fill with scattered isolated 7 marker pixels; output removes the markers and restructures the grid (rows/columns collapsed or panels re-concatenated), with the resulting shape changing non-uniformly across train pairs (sometimes narrower+shorter, sometimes WIDER+shorter). Moderate confidence only -- the marker-to-restructuring mechanism was not fully pinned down from 4 train pairs; flag for a second pass.",claude-seed-pass-1
 20a9e565,3,900,3,yes,"Multiple side-by-side repeating diagonal/tiled motifs, each associated with a different color, plus one or more small single-color marker dots placed near one specific motif. Output appears to be a direct extraction/copy of whichever motif the marker selects. Which motif gets selected varies per instance based on marker position -- a selection rule re-evaluated per instance, not fixed.",claude-seed-pass-1
 21897d95,4,192,,,,
-221dfab4,2,638,,,,
-247ef758,3,216,,,,
+221dfab4,2,638,4,yes,"Noisy field of colored blob clusters on a background color, plus a small legend-like marker shape elsewhere in the grid (e.g. a run of a distinct color whose length/size encodes a selection criterion). Clusters matching the legend's size/shape get recolored to a new color; others are left untouched. The legend differs per instance, so the matching criterion must be re-derived each time -- locate clusters, measure each, read the legend, compare, conditionally recolor.",claude-seed-pass-1
+247ef758,3,216,4,yes,"A bordered box with colored marker teeth sticking in from two opposite sides. Output draws a connecting glyph inside the box between same-row (or otherwise paired) teeth from each side, shaped/colored according to that pair's identity and offset. Which teeth pair with which, and what gets drawn, depends entirely on per-instance marker positions/colors -- a relational matching + drawing rule re-evaluated fresh each time.",claude-seed-pass-1
 269e22fb,5,156,,,,
 271d71e2,3,289,,,,
 28a6681f,3,100,,,,
