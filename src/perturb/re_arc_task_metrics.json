@@ -1,0 +1,3669 @@
+{
+  "007bbfb7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 12
+  },
+  "00d62c1b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mfilter",
+      "mostcolor"
+    ],
+    "program_depth": 7
+  },
+  "017c7c7b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 17
+  },
+  "025d127b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor"
+    ],
+    "program_depth": 23
+  },
+  "045e512c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "mostcolor"
+    ],
+    "program_depth": 33
+  },
+  "0520fde7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "numcolors",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 24
+  },
+  "05269061": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 83
+  },
+  "05f2a901": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "gravitate",
+      "other"
+    ],
+    "program_depth": 7
+  },
+  "06df4c85": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 28
+  },
+  "08ed6ac7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "matcher",
+      "mostcommon",
+      "order"
+    ],
+    "program_depth": 29
+  },
+  "09629e4f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 26
+  },
+  "0962bcdd": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 14
+  },
+  "0a938d79": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "branch"
+    ],
+    "program_depth": 23
+  },
+  "0b148d64": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "partition"
+    ],
+    "program_depth": 4
+  },
+  "0ca9ddb6": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor"
+    ],
+    "program_depth": 6
+  },
+  "0d3d703e": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 4
+  },
+  "0dfd9992": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "matcher",
+      "palette",
+      "sfilter",
+      "valmin"
+    ],
+    "program_depth": 30
+  },
+  "0e206a2e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 35
+  },
+  "10fcaaa3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 8
+  },
+  "11852cab": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "center",
+      "inbox",
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 68
+  },
+  "1190e5a7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "mostcolor",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 18
+  },
+  "137eaa0f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "fgpartition",
+      "matcher",
+      "normalize",
+      "ofcolor",
+      "palette",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 32
+  },
+  "150deff5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "first",
+      "last",
+      "leastcolor",
+      "mostcolor",
+      "outbox"
+    ],
+    "program_depth": 74
+  },
+  "178fcbfb": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor"
+    ],
+    "program_depth": 9
+  },
+  "1a07d186": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 19
+  },
+  "1b2d62fb": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "numcolors",
+      "ofcolor"
+    ],
+    "program_depth": 20
+  },
+  "1b60fb0c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "backdrop",
+      "center",
+      "fgpartition",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 39
+  },
+  "1bfc4729": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "center",
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 41
+  },
+  "1c786137": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "matcher",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 16
+  },
+  "1caeab9d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor"
+    ],
+    "program_depth": 10
+  },
+  "1cf80156": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "matcher",
+      "other",
+      "palette"
+    ],
+    "program_depth": 9
+  },
+  "1e0a9b12": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor"
+    ],
+    "program_depth": 9
+  },
+  "1e32b0e9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "first",
+      "leastcommon",
+      "matcher",
+      "normalize",
+      "ofcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 33
+  },
+  "1f0c79e5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher"
+    ],
+    "program_depth": 19
+  },
+  "1f642eb9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "ofcolor",
+      "outbox",
+      "sfilter"
+    ],
+    "program_depth": 21
+  },
+  "1f85a75f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "extract",
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 13
+  },
+  "1f876c06": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition"
+    ],
+    "program_depth": 7
+  },
+  "1fad071e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mostcolor",
+      "sfilter",
+      "sizefilter"
+    ],
+    "program_depth": 13
+  },
+  "2013d3e2": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 29
+  },
+  "2204b7a8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "mostcolor",
+      "palette"
+    ],
+    "program_depth": 35
+  },
+  "22168020": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "palette"
+    ],
+    "program_depth": 10
+  },
+  "22233c11": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 12
+  },
+  "2281f1f4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "leastcolor",
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 21
+  },
+  "228f6490": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "matcher",
+      "mostcolor",
+      "mostcommon",
+      "sfilter"
+    ],
+    "program_depth": 27
+  },
+  "22eb0ac0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 44
+  },
+  "234bbc79": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "branch",
+      "first",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "order",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 88
+  },
+  "23581191": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "last",
+      "mostcolor",
+      "ofcolor",
+      "palette"
+    ],
+    "program_depth": 20
+  },
+  "239be575": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "colorfilter",
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 31
+  },
+  "23b5c85d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 6
+  },
+  "253bf280": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "mfilter",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 11
+  },
+  "25d487eb": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 18
+  },
+  "25d8a9c8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher"
+    ],
+    "program_depth": 9
+  },
+  "25ff71a9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first"
+    ],
+    "program_depth": 3
+  },
+  "264363fd": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "center",
+      "extract",
+      "first",
+      "matcher",
+      "mostcolor",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 49
+  },
+  "272f95fa": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "colorfilter",
+      "extract",
+      "sfilter"
+    ],
+    "program_depth": 21
+  },
+  "27a28665": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "valmax"
+    ],
+    "program_depth": 39
+  },
+  "28bf18c6": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first"
+    ],
+    "program_depth": 4
+  },
+  "28e73c20": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "last"
+    ],
+    "program_depth": 89
+  },
+  "29623171": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 39
+  },
+  "29c11459": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "numcolors",
+      "sfilter"
+    ],
+    "program_depth": 40
+  },
+  "29ec7d0e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "matcher",
+      "palette",
+      "sfilter",
+      "valmin"
+    ],
+    "program_depth": 30
+  },
+  "2bcee788": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "branch",
+      "partition"
+    ],
+    "program_depth": 22
+  },
+  "2bee17df": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 21
+  },
+  "2c608aff": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "ofcolor",
+      "palette",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 26
+  },
+  "2dc579da": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "matcher",
+      "mfilter",
+      "mostcommon",
+      "sfilter"
+    ],
+    "program_depth": 50
+  },
+  "2dd70a9a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "center",
+      "colorfilter",
+      "extract",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "ofcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 71
+  },
+  "2dee498d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first"
+    ],
+    "program_depth": 2
+  },
+  "31aa019c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "leastcolor",
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 10
+  },
+  "321b1fc6": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "normalize"
+    ],
+    "program_depth": 9
+  },
+  "32597951": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "delta",
+      "partition"
+    ],
+    "program_depth": 5
+  },
+  "3345333e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "other",
+      "palette",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 47
+  },
+  "3428a4f5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "numcolors",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 26
+  },
+  "3618c87e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "mostcolor",
+      "mostcommon",
+      "ofcolor",
+      "other",
+      "palette",
+      "sizefilter"
+    ],
+    "program_depth": 41
+  },
+  "3631a71a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "palette"
+    ],
+    "program_depth": 35
+  },
+  "363442ee": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "mostcolor",
+      "normalize"
+    ],
+    "program_depth": 16
+  },
+  "36d67576": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "branch",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 51
+  },
+  "36fdfd69": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 20
+  },
+  "3906de3d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "branch",
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "ofcolor",
+      "other",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 41
+  },
+  "39a8645d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "mostcommon"
+    ],
+    "program_depth": 8
+  },
+  "39e1d7f9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "branch",
+      "colorfilter",
+      "matcher",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 70
+  },
+  "3aa6fb7a": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 3
+  },
+  "3ac3eb23": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "matcher"
+    ],
+    "program_depth": 34
+  },
+  "3af2c5a8": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 4
+  },
+  "3bd67248": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "first",
+      "last",
+      "leastcolor",
+      "matcher",
+      "ofcolor"
+    ],
+    "program_depth": 38
+  },
+  "3bdb4ada": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "partition"
+    ],
+    "program_depth": 20
+  },
+  "3befdf3e": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 27
+  },
+  "3c9b0459": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "3de23699": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "last",
+      "mostcolor",
+      "ofcolor",
+      "order",
+      "palette"
+    ],
+    "program_depth": 16
+  },
+  "3e980e27": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "ofcolor"
+    ],
+    "program_depth": 51
+  },
+  "3eda0437": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 45
+  },
+  "3f7978a0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "colorfilter",
+      "extract",
+      "first",
+      "partition"
+    ],
+    "program_depth": 31
+  },
+  "40853293": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mfilter",
+      "partition"
+    ],
+    "program_depth": 7
+  },
+  "4093f84a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "branch",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 40
+  },
+  "41e4d17e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sfilter"
+    ],
+    "program_depth": 10
+  },
+  "4258a5f9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 5
+  },
+  "4290ef0e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "fgpartition",
+      "mostcolor",
+      "order"
+    ],
+    "program_depth": 44
+  },
+  "42a50994": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sizefilter"
+    ],
+    "program_depth": 4
+  },
+  "4347f46a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor"
+    ],
+    "program_depth": 5
+  },
+  "444801d8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sizefilter"
+    ],
+    "program_depth": 19
+  },
+  "445eab21": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax"
+    ],
+    "program_depth": 5
+  },
+  "447fd412": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "matcher",
+      "mostcolor",
+      "normalize",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 45
+  },
+  "44d8ac46": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mfilter"
+    ],
+    "program_depth": 4
+  },
+  "44f52bb0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch"
+    ],
+    "program_depth": 7
+  },
+  "4522001f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "delta",
+      "first",
+      "matcher",
+      "mostcolor",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 43
+  },
+  "4612dd53": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 17
+  },
+  "46442a0e": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 6
+  },
+  "469497ad": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "matcher",
+      "mostcolor",
+      "numcolors",
+      "ofcolor",
+      "outbox",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 32
+  },
+  "46f33fce": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 4
+  },
+  "47c1f68c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 37
+  },
+  "484b58aa": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "matcher",
+      "palette",
+      "sfilter",
+      "valmin"
+    ],
+    "program_depth": 30
+  },
+  "48d8fb45": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "matcher",
+      "mostcolor",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 10
+  },
+  "4938f0c2": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "fgpartition",
+      "matcher"
+    ],
+    "program_depth": 19
+  },
+  "496994bd": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 11
+  },
+  "49d1d64f": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 15
+  },
+  "4be741c5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first"
+    ],
+    "program_depth": 12
+  },
+  "4c4377d9": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 2
+  },
+  "4c5c2cf0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "fgpartition",
+      "matcher"
+    ],
+    "program_depth": 22
+  },
+  "50846271": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "leastcolor",
+      "matcher",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 92
+  },
+  "508bd3b6": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "branch",
+      "extract",
+      "matcher",
+      "ofcolor",
+      "outbox",
+      "palette"
+    ],
+    "program_depth": 55
+  },
+  "50cb2852": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 4
+  },
+  "5117e062": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "mostcolor",
+      "normalize"
+    ],
+    "program_depth": 8
+  },
+  "5168d44c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "branch",
+      "colorfilter",
+      "delta",
+      "matcher",
+      "other",
+      "partition",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 65
+  },
+  "539a4f51": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "first",
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 40
+  },
+  "53b68214": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "fgpartition",
+      "matcher",
+      "mostcolor",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 37
+  },
+  "543a7ed5": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 5
+  },
+  "54d82841": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "center",
+      "delta",
+      "first"
+    ],
+    "program_depth": 23
+  },
+  "54d9e175": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor"
+    ],
+    "program_depth": 15
+  },
+  "5521c0d9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "matcher",
+      "mostcolor"
+    ],
+    "program_depth": 34
+  },
+  "5582e5ca": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor"
+    ],
+    "program_depth": 3
+  },
+  "5614dbcf": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "last",
+      "matcher"
+    ],
+    "program_depth": 23
+  },
+  "56dc2b01": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "extract",
+      "fgpartition",
+      "manhattan",
+      "matcher",
+      "ofcolor"
+    ],
+    "program_depth": 28
+  },
+  "56ff96f3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition"
+    ],
+    "program_depth": 4
+  },
+  "57aa92db": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "matcher",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 33
+  },
+  "5ad4f10b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 32
+  },
+  "5bd6f4ac": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 3
+  },
+  "5c0a986e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter"
+    ],
+    "program_depth": 13
+  },
+  "5c2c9af4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 25
+  },
+  "5daaa586": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "colorfilter",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "ofcolor",
+      "outbox",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 29
+  },
+  "60b61512": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 3
+  },
+  "6150a2bd": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "623ea044": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 11
+  },
+  "62c24649": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 4
+  },
+  "63613498": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "delta",
+      "matcher",
+      "mostcolor",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 26
+  },
+  "6430c8c4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 18
+  },
+  "6455b5f5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mostcolor",
+      "sizefilter",
+      "valmax",
+      "valmin"
+    ],
+    "program_depth": 14
+  },
+  "662c240a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "extract"
+    ],
+    "program_depth": 10
+  },
+  "67385a82": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "other",
+      "palette",
+      "sizefilter"
+    ],
+    "program_depth": 8
+  },
+  "673ef223": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "colorfilter",
+      "extract",
+      "matcher",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 53
+  },
+  "6773b310": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "first",
+      "matcher",
+      "other",
+      "palette",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 31
+  },
+  "67a3c6ac": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "67a423a3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "first",
+      "last",
+      "mostcolor",
+      "ofcolor",
+      "outbox",
+      "palette"
+    ],
+    "program_depth": 13
+  },
+  "67e8384a": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 4
+  },
+  "681b3aeb": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "first",
+      "last",
+      "matcher",
+      "normalize",
+      "valmax"
+    ],
+    "program_depth": 42
+  },
+  "6855a6e4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "branch",
+      "center",
+      "extract",
+      "matcher",
+      "ofcolor",
+      "other",
+      "palette",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 52
+  },
+  "68b16354": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "694f12f3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "sfilter"
+    ],
+    "program_depth": 11
+  },
+  "6a1e5592": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "colorfilter",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 86
+  },
+  "6aa20dc0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 51
+  },
+  "6b9890af": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "fgpartition",
+      "sfilter"
+    ],
+    "program_depth": 23
+  },
+  "6c434453": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 15
+  },
+  "6cdd2623": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 19
+  },
+  "6cf79266": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "occurrences"
+    ],
+    "program_depth": 6
+  },
+  "6d0160f0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "center",
+      "extract",
+      "matcher",
+      "mostcolor",
+      "normalize",
+      "palette",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 39
+  },
+  "6d0aefbc": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 2
+  },
+  "6d58a25d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 60
+  },
+  "6d75e8bb": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "delta",
+      "partition"
+    ],
+    "program_depth": 4
+  },
+  "6e02f1e3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "numcolors"
+    ],
+    "program_depth": 17
+  },
+  "6e19193c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sfilter"
+    ],
+    "program_depth": 37
+  },
+  "6e82a1ae": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mfilter"
+    ],
+    "program_depth": 10
+  },
+  "6ecd11f4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "mostcolor",
+      "normalize",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 43
+  },
+  "6f8cd79b": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 3
+  },
+  "6fa7a44f": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 2
+  },
+  "72322fa7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 27
+  },
+  "72ca375d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract"
+    ],
+    "program_depth": 4
+  },
+  "73251a56": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "branch",
+      "first",
+      "last",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 58
+  },
+  "7447852a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "order",
+      "sfilter"
+    ],
+    "program_depth": 17
+  },
+  "7468f01a": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 2
+  },
+  "746b3537": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "order"
+    ],
+    "program_depth": 11
+  },
+  "74dd1130": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "75b8110e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "matcher",
+      "palette"
+    ],
+    "program_depth": 30
+  },
+  "760b3cac": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "extract",
+      "fgpartition",
+      "matcher",
+      "other",
+      "sfilter"
+    ],
+    "program_depth": 49
+  },
+  "776ffc46": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "backdrop",
+      "inbox",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 19
+  },
+  "77fdfe62": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "other",
+      "palette"
+    ],
+    "program_depth": 38
+  },
+  "780d0b14": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 17
+  },
+  "7837ac64": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "colorfilter",
+      "order",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 38
+  },
+  "794b24be": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "branch",
+      "colorcount",
+      "palette"
+    ],
+    "program_depth": 14
+  },
+  "7b6016b9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mfilter",
+      "mostcolor"
+    ],
+    "program_depth": 11
+  },
+  "7b7f7511": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch"
+    ],
+    "program_depth": 5
+  },
+  "7c008303": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 29
+  },
+  "7ddcd7ec": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax"
+    ],
+    "program_depth": 8
+  },
+  "7df24a62": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "backdrop",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "palette",
+      "partition"
+    ],
+    "program_depth": 47
+  },
+  "7e0986d6": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 11
+  },
+  "7f4411dc": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "matcher",
+      "mostcommon",
+      "occurrences",
+      "palette"
+    ],
+    "program_depth": 15
+  },
+  "7fe24cdd": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 6
+  },
+  "80af3007": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "extract",
+      "matcher",
+      "ofcolor",
+      "other",
+      "palette",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 50
+  },
+  "810b9b61": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mfilter"
+    ],
+    "program_depth": 7
+  },
+  "82819916": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "branch",
+      "fgpartition",
+      "first",
+      "last",
+      "matcher",
+      "mostcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 48
+  },
+  "83302e8f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 12
+  },
+  "834ec97d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "partition"
+    ],
+    "program_depth": 17
+  },
+  "8403a5d5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "fgpartition"
+    ],
+    "program_depth": 22
+  },
+  "846bdb03": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "branch",
+      "extract",
+      "fgpartition",
+      "first",
+      "last",
+      "mostcolor",
+      "normalize",
+      "ofcolor",
+      "palette",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 39
+  },
+  "855e0971": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "branch",
+      "colorfilter",
+      "order",
+      "palette"
+    ],
+    "program_depth": 31
+  },
+  "85c4e7cd": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "order"
+    ],
+    "program_depth": 23
+  },
+  "868de0fa": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sfilter"
+    ],
+    "program_depth": 9
+  },
+  "8731374e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "leastcolor",
+      "matcher",
+      "ofcolor"
+    ],
+    "program_depth": 29
+  },
+  "88a10436": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "normalize",
+      "sizefilter"
+    ],
+    "program_depth": 12
+  },
+  "88a62173": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcommon"
+    ],
+    "program_depth": 10
+  },
+  "890034e9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "inbox",
+      "leastcommon",
+      "normalize",
+      "occurrences",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 18
+  },
+  "8a004b2b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "backdrop",
+      "fgpartition",
+      "inbox",
+      "matcher",
+      "mostcolor",
+      "mostcommon",
+      "order",
+      "palette",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 56
+  },
+  "8be77c9e": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 2
+  },
+  "8d5021e8": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 6
+  },
+  "8d510a79": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "colorfilter",
+      "leastcommon",
+      "ofcolor"
+    ],
+    "program_depth": 28
+  },
+  "8e1813be": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "order",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 19
+  },
+  "8e5a5113": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "branch"
+    ],
+    "program_depth": 42
+  },
+  "8eb1be9a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition"
+    ],
+    "program_depth": 11
+  },
+  "8efcae92": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 24
+  },
+  "8f2ea7aa": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition",
+      "mostcolor",
+      "normalize"
+    ],
+    "program_depth": 14
+  },
+  "90c28cc7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher"
+    ],
+    "program_depth": 12
+  },
+  "90f3ed37": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "center",
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 74
+  },
+  "913fb3ed": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 12
+  },
+  "91413438": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorcount",
+      "other",
+      "palette"
+    ],
+    "program_depth": 17
+  },
+  "91714a58": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "mostcolor",
+      "occurrences"
+    ],
+    "program_depth": 27
+  },
+  "9172f3a0": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "928ad970": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "inbox",
+      "leastcolor",
+      "mostcolor",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 9
+  },
+  "93b581b8": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 23
+  },
+  "941d9a10": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "colorfilter",
+      "extract",
+      "mostcolor"
+    ],
+    "program_depth": 30
+  },
+  "94f9d214": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "ofcolor",
+      "palette"
+    ],
+    "program_depth": 23
+  },
+  "952a094c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition",
+      "inbox"
+    ],
+    "program_depth": 28
+  },
+  "9565186b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "partition"
+    ],
+    "program_depth": 5
+  },
+  "95990924": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 13
+  },
+  "963e52fc": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 16
+  },
+  "97999447": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 20
+  },
+  "97a05b5b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 51
+  },
+  "98cf29f8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "gravitate",
+      "mostcolor",
+      "occurrences",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 39
+  },
+  "995c5fa3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher"
+    ],
+    "program_depth": 39
+  },
+  "99b1bc43": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 20
+  },
+  "99fa7670": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "mostcolor",
+      "order"
+    ],
+    "program_depth": 25
+  },
+  "9aec4887": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "backdrop",
+      "colorfilter",
+      "fgpartition",
+      "mostcolor",
+      "normalize",
+      "outbox",
+      "sfilter"
+    ],
+    "program_depth": 34
+  },
+  "9af7a82c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "order",
+      "partition",
+      "valmax"
+    ],
+    "program_depth": 15
+  },
+  "9d9215db": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition",
+      "matcher",
+      "mostcolor"
+    ],
+    "program_depth": 48
+  },
+  "9dfd6313": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "last",
+      "matcher"
+    ],
+    "program_depth": 44
+  },
+  "9ecd008a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "ofcolor"
+    ],
+    "program_depth": 9
+  },
+  "9edfc990": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mfilter",
+      "ofcolor"
+    ],
+    "program_depth": 7
+  },
+  "9f236235": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "order"
+    ],
+    "program_depth": 17
+  },
+  "a1570a43": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "fgpartition",
+      "mostcolor",
+      "normalize",
+      "sfilter"
+    ],
+    "program_depth": 14
+  },
+  "a2fd1cf0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor"
+    ],
+    "program_depth": 20
+  },
+  "a3325580": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "order",
+      "sizefilter",
+      "valmax"
+    ],
+    "program_depth": 10
+  },
+  "a3df8b1e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "mostcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 57
+  },
+  "a416b8f3": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "a48eeaf7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "fgpartition",
+      "other",
+      "outbox",
+      "sfilter"
+    ],
+    "program_depth": 16
+  },
+  "a5313dff": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mfilter",
+      "mostcolor",
+      "mostcommon",
+      "sfilter"
+    ],
+    "program_depth": 13
+  },
+  "a5f85a15": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor",
+      "order",
+      "sfilter"
+    ],
+    "program_depth": 11
+  },
+  "a61ba2ce": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "fgpartition",
+      "mostcolor",
+      "normalize"
+    ],
+    "program_depth": 41
+  },
+  "a61f2674": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin"
+    ],
+    "program_depth": 7
+  },
+  "a64e4611": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "mostcolor",
+      "ofcolor",
+      "outbox"
+    ],
+    "program_depth": 66
+  },
+  "a65b410d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "extract",
+      "first",
+      "last",
+      "leastcolor",
+      "matcher",
+      "ofcolor"
+    ],
+    "program_depth": 43
+  },
+  "a68b268e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "matcher",
+      "palette"
+    ],
+    "program_depth": 31
+  },
+  "a699fb00": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor"
+    ],
+    "program_depth": 9
+  },
+  "a740d043": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition",
+      "mostcolor"
+    ],
+    "program_depth": 5
+  },
+  "a78176bb": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 38
+  },
+  "a79310a0": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition",
+      "mostcolor"
+    ],
+    "program_depth": 6
+  },
+  "a85d4709": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor"
+    ],
+    "program_depth": 28
+  },
+  "a87f7484": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "matcher",
+      "mostcommon",
+      "palette"
+    ],
+    "program_depth": 47
+  },
+  "a8c38be5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "matcher",
+      "mostcolor",
+      "normalize",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 157
+  },
+  "a8d7556c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "occurrences"
+    ],
+    "program_depth": 7
+  },
+  "a9f96cdd": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 16
+  },
+  "aabf363d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "leastcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 11
+  },
+  "aba27056": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "delta",
+      "fgpartition"
+    ],
+    "program_depth": 45
+  },
+  "ac0a08a4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorcount",
+      "mostcolor"
+    ],
+    "program_depth": 7
+  },
+  "ae3edfdc": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "center",
+      "ofcolor"
+    ],
+    "program_depth": 22
+  },
+  "ae4f1146": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "mostcolor"
+    ],
+    "program_depth": 8
+  },
+  "aedd82e4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "sfilter",
+      "sizefilter"
+    ],
+    "program_depth": 10
+  },
+  "af902bf9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "last",
+      "mostcolor",
+      "order",
+      "palette"
+    ],
+    "program_depth": 40
+  },
+  "b0c4d837": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "branch",
+      "extract",
+      "last",
+      "matcher",
+      "partition"
+    ],
+    "program_depth": 44
+  },
+  "b190f7f5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "first",
+      "matcher",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 44
+  },
+  "b1948b0a": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "b230c067": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin"
+    ],
+    "program_depth": 10
+  },
+  "b27ca6d3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sizefilter"
+    ],
+    "program_depth": 4
+  },
+  "b2862040": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mfilter",
+      "mostcolor"
+    ],
+    "program_depth": 11
+  },
+  "b527c5c6": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 25
+  },
+  "b548a754": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "backdrop",
+      "extract",
+      "inbox",
+      "partition"
+    ],
+    "program_depth": 20
+  },
+  "b60334d2": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 8
+  },
+  "b6afb2da": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 14
+  },
+  "b7249182": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "centerofmass",
+      "first",
+      "last",
+      "order"
+    ],
+    "program_depth": 40
+  },
+  "b775ac94": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher"
+    ],
+    "program_depth": 46
+  },
+  "b782dc8a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "colorfilter",
+      "first",
+      "leastcolor",
+      "mfilter",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 25
+  },
+  "b8825c91": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 14
+  },
+  "b8cdaf2b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 21
+  },
+  "b91ae062": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "numcolors"
+    ],
+    "program_depth": 3
+  },
+  "b94a9452": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "leastcolor",
+      "mostcolor",
+      "partition"
+    ],
+    "program_depth": 9
+  },
+  "b9b7f026": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "fgpartition"
+    ],
+    "program_depth": 6
+  },
+  "ba26e723": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 12
+  },
+  "ba97ae07": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "mostcommon",
+      "ofcolor"
+    ],
+    "program_depth": 7
+  },
+  "bb43febb": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sfilter"
+    ],
+    "program_depth": 9
+  },
+  "bbc9ae5d": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 11
+  },
+  "bc1d5164": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 38
+  },
+  "bd4472b8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "first",
+      "last"
+    ],
+    "program_depth": 37
+  },
+  "bda2d7a6": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "order"
+    ],
+    "program_depth": 21
+  },
+  "bdad9b1f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sfilter"
+    ],
+    "program_depth": 15
+  },
+  "be94b721": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "normalize"
+    ],
+    "program_depth": 9
+  },
+  "beb8660c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "order",
+      "palette",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 38
+  },
+  "c0f76784": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "mostcolor",
+      "sizefilter"
+    ],
+    "program_depth": 12
+  },
+  "c1d99e64": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 3
+  },
+  "c3e719e8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 11
+  },
+  "c3f564a4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "matcher",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 41
+  },
+  "c444b776": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "leastcolor",
+      "normalize"
+    ],
+    "program_depth": 13
+  },
+  "c59eb873": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "c8cbb738": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "center",
+      "fgpartition",
+      "mostcolor",
+      "valmax"
+    ],
+    "program_depth": 34
+  },
+  "c8f0f002": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "c909285e": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 9
+  },
+  "c9e6f938": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 2
+  },
+  "c9f8e694": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "ofcolor"
+    ],
+    "program_depth": 18
+  },
+  "caa06a1f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 56
+  },
+  "cbded52d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 55
+  },
+  "cce03e0d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor"
+    ],
+    "program_depth": 10
+  },
+  "cdecee7f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "order",
+      "sfilter"
+    ],
+    "program_depth": 27
+  },
+  "ce22a75a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 6
+  },
+  "ce4f8723": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "ofcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 22
+  },
+  "ce602527": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "extract",
+      "fgpartition",
+      "first",
+      "last",
+      "mostcolor",
+      "normalize",
+      "occurrences"
+    ],
+    "program_depth": 32
+  },
+  "ce9e57f2": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "outbox"
+    ],
+    "program_depth": 17
+  },
+  "cf98881b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 30
+  },
+  "d037b0a7": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition"
+    ],
+    "program_depth": 7
+  },
+  "d06dbe63": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 44
+  },
+  "d07ae81c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "last",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 36
+  },
+  "d0f5fe59": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "mostcolor"
+    ],
+    "program_depth": 8
+  },
+  "d10ecb37": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "d13f3404": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 15
+  },
+  "d22278a0": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 46
+  },
+  "d23f8c26": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 12
+  },
+  "d2abd087": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "mfilter"
+    ],
+    "program_depth": 7
+  },
+  "d364b489": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition"
+    ],
+    "program_depth": 11
+  },
+  "d406998b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition",
+      "sfilter"
+    ],
+    "program_depth": 10
+  },
+  "d43fd935": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "matcher",
+      "mostcolor",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 22
+  },
+  "d4469b4b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "palette"
+    ],
+    "program_depth": 9
+  },
+  "d4a91cb9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "last",
+      "ofcolor"
+    ],
+    "program_depth": 11
+  },
+  "d4f3cd78": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "fgpartition",
+      "inbox"
+    ],
+    "program_depth": 30
+  },
+  "d511f180": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "d5d6de2d": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 5
+  },
+  "d631b094": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorcount",
+      "other",
+      "palette"
+    ],
+    "program_depth": 5
+  },
+  "d687bc17": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 26
+  },
+  "d6ad076f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "branch",
+      "extract",
+      "first",
+      "last",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 48
+  },
+  "d89b689b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "sfilter",
+      "sizefilter"
+    ],
+    "program_depth": 14
+  },
+  "d8c310e9": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 38
+  },
+  "d90796e8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 12
+  },
+  "d9f24cd1": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "ofcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 46
+  },
+  "d9fac9be": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "mostcolor",
+      "occurrences",
+      "palette"
+    ],
+    "program_depth": 16
+  },
+  "dae9d2b5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 21
+  },
+  "db3e9e38": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "extract",
+      "fgpartition",
+      "matcher"
+    ],
+    "program_depth": 44
+  },
+  "db93a21d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "ofcolor"
+    ],
+    "program_depth": 19
+  },
+  "dbc1a6ce": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 19
+  },
+  "dc0a314f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor"
+    ],
+    "program_depth": 16
+  },
+  "dc1df850": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "ofcolor"
+    ],
+    "program_depth": 3
+  },
+  "dc433765": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "center",
+      "mostcolor",
+      "ofcolor",
+      "other",
+      "palette"
+    ],
+    "program_depth": 12
+  },
+  "ddf7fa4f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "first",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 84
+  },
+  "de1cd16c": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "branch",
+      "colorfilter",
+      "mostcolor"
+    ],
+    "program_depth": 21
+  },
+  "ded97339": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "ofcolor"
+    ],
+    "program_depth": 17
+  },
+  "e179c5f4": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "mostcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 58
+  },
+  "e21d9049": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "fgpartition",
+      "matcher",
+      "mfilter",
+      "mostcommon",
+      "sfilter"
+    ],
+    "program_depth": 50
+  },
+  "e26a3af2": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch"
+    ],
+    "program_depth": 15
+  },
+  "e3497940": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "matcher",
+      "mostcolor",
+      "sfilter"
+    ],
+    "program_depth": 13
+  },
+  "e40b9e2f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "backdrop",
+      "center",
+      "fgpartition",
+      "first",
+      "last",
+      "matcher",
+      "mostcolor",
+      "occurrences",
+      "sfilter",
+      "valmax"
+    ],
+    "program_depth": 115
+  },
+  "e48d4e1a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "colorcount",
+      "leastcolor",
+      "mostcolor",
+      "ofcolor",
+      "position"
+    ],
+    "program_depth": 25
+  },
+  "e5062a87": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "leastcolor",
+      "normalize",
+      "occurrences",
+      "ofcolor"
+    ],
+    "program_depth": 9
+  },
+  "e509e548": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 16
+  },
+  "e50d258f": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "mostcolor"
+    ],
+    "program_depth": 11
+  },
+  "e6721834": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "matcher",
+      "mostcolor",
+      "order",
+      "sfilter"
+    ],
+    "program_depth": 42
+  },
+  "e73095fd": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "colorfilter",
+      "leastcolor",
+      "matcher",
+      "mfilter",
+      "mostcolor",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 15
+  },
+  "e76a88a6": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "normalize"
+    ],
+    "program_depth": 8
+  },
+  "e8593010": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sizefilter"
+    ],
+    "program_depth": 10
+  },
+  "e8dc4411": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "fgpartition",
+      "other",
+      "sfilter"
+    ],
+    "program_depth": 35
+  },
+  "e9614598": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "center",
+      "fgpartition"
+    ],
+    "program_depth": 6
+  },
+  "e98196ab": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "fgpartition",
+      "first",
+      "last",
+      "sfilter"
+    ],
+    "program_depth": 11
+  },
+  "e9afcf9a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "sfilter"
+    ],
+    "program_depth": 15
+  },
+  "ea32f347": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin"
+    ],
+    "program_depth": 7
+  },
+  "ea786f4a": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 12
+  },
+  "eb281b96": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 11
+  },
+  "eb5a1d5d": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 9
+  },
+  "ec883f72": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "other",
+      "palette",
+      "partition"
+    ],
+    "program_depth": 24
+  },
+  "ecdecbb3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "backdrop",
+      "branch",
+      "colorfilter",
+      "leastcolor",
+      "ofcolor",
+      "other",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 59
+  },
+  "ed36ccf7": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 1
+  },
+  "ef135b50": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 24
+  },
+  "f15e1fac": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "extract",
+      "first",
+      "last",
+      "matcher",
+      "mostcolor",
+      "ofcolor",
+      "order",
+      "other",
+      "palette"
+    ],
+    "program_depth": 53
+  },
+  "f1cefba8": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "inbox",
+      "other",
+      "partition"
+    ],
+    "program_depth": 26
+  },
+  "f25fbde4": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 2
+  },
+  "f25ffba3": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "matcher",
+      "mostcolor",
+      "numcolors",
+      "sfilter"
+    ],
+    "program_depth": 17
+  },
+  "f2829549": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 18
+  },
+  "f35d900a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "mostcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 21
+  },
+  "f5b8619d": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "fgpartition"
+    ],
+    "program_depth": 6
+  },
+  "f76d97a5": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "first",
+      "ofcolor",
+      "palette"
+    ],
+    "program_depth": 7
+  },
+  "f8a8fe49": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "backdrop",
+      "branch",
+      "inbox",
+      "ofcolor",
+      "other",
+      "partition",
+      "sfilter"
+    ],
+    "program_depth": 40
+  },
+  "f8b3ba0a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "order",
+      "palette"
+    ],
+    "program_depth": 13
+  },
+  "f8c80d96": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "colorfilter",
+      "other",
+      "palette"
+    ],
+    "program_depth": 43
+  },
+  "f8ff0b80": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "order"
+    ],
+    "program_depth": 7
+  },
+  "f9012d9b": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "ofcolor",
+      "sfilter"
+    ],
+    "program_depth": 42
+  },
+  "fafffa47": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "branch",
+      "first",
+      "last",
+      "numcolors",
+      "ofcolor",
+      "palette"
+    ],
+    "program_depth": 30
+  },
+  "fcb5c309": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "argmin",
+      "colorfilter",
+      "extract",
+      "palette"
+    ],
+    "program_depth": 27
+  },
+  "fcc82909": {
+    "context_dependent_heuristic": false,
+    "context_primitives_used": [],
+    "program_depth": 12
+  },
+  "feca6190": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "matcher",
+      "sfilter"
+    ],
+    "program_depth": 18
+  },
+  "ff28f65a": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmax",
+      "colorfilter",
+      "palette"
+    ],
+    "program_depth": 18
+  },
+  "ff805c23": {
+    "context_dependent_heuristic": true,
+    "context_primitives_used": [
+      "argmin",
+      "ofcolor",
+      "palette",
+      "sfilter"
+    ],
+    "program_depth": 42
+  }
+}
