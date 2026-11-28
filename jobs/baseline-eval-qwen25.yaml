@@ -1,0 +1,63 @@
+# Baseline (no-TTT) zero-shot eval of directly-loaded Qwen2.5-7B-Instruct
+# across all annotated ARC-AGI-2 eval tasks. Loads the model ONCE, loops
+# over tasks (unlike jobs/ttt-single-task-smoke.yaml's single-task design).
+#
+# Replaces the NRP-hosted-qwen3 sweep (experiments/baseline_sweep.py):
+# that model isn't the one the TTT pipeline trains, and it burned
+# 250-600s/task on hidden reasoning while getting 0/6 valid completions
+# correct. See src/ttt/baseline_eval_nrp.py's docstring.
+#
+# Prereqs: same PVCs as the TTT smoke test (jobs/arc-agi2-pvc.yaml), code
+# + eval data + annotations re-uploaded onto arc-agi2-code-pvc (annotations
+# grow between runs -- re-upload before resubmitting). See jobs/README.md.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-baseline-eval-qwen25
+  namespace: gnimpieba-dts-lab
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: nvidia.com/gpu.memory, operator: Gt, values: ["20000"]}
+                  - {key: nvidia.com/gpu.compute.major, operator: Gt, values: ["7"]}
+      containers:
+        - name: baseline-eval
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/baseline-eval-qwen25
+              exec > >(tee -a /results/baseline-eval-qwen25/run.log) 2>&1
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              python -u -m src.ttt.baseline_eval_nrp \
+                --annotations_csv /code/annotations/arc_agi2_eval_annotations.csv \
+                --eval_dir /code/data/arc_agi_2/evaluation \
+                --output_dir /results/baseline-eval-qwen25 \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --max_new_tokens 3000
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: HF_HOME, value: "/checkpoints/hf_cache"}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: checkpoints, mountPath: /checkpoints}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        - name: checkpoints
+          persistentVolumeClaim: {claimName: arc-agi2-checkpoints-pvc}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-results-pvc}
