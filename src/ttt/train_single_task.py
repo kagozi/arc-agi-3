@@ -43,12 +43,22 @@ def load_model_and_tokenizer(base_model: str, *, use_4bit: bool):
         if use_4bit
         else None
     )
+    # device_map="auto" installs accelerate's dispatch hooks (AlignDevicesHook
+    # etc.), meant for multi-GPU/CPU-offload splitting -- not needed on our
+    # single->20GB-GPU profile. Found empirically: those hooks deadlock
+    # (futex_wait, confirmed via /proc/<pid>/wchan) when a PeftModel built on
+    # top of them is .unload()'d, which ttt_sweep_nrp.py does once per task.
+    # bitsandbytes 4-bit loading still needs device_map for the quantized
+    # load path, so this fix only applies to the bf16 (use_4bit=False) case
+    # -- which is what every run so far has actually used.
     model = AutoModelForCausalLM.from_pretrained(
         base_model,
         quantization_config=quant_config,
         dtype=torch.bfloat16,
-        device_map="auto",
+        device_map="auto" if use_4bit else None,
     )
+    if not use_4bit:
+        model = model.to("cuda")
     lora_config = LoraConfig(
         r=128,
         lora_alpha=16.0,
