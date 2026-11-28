@@ -11,7 +11,7 @@ from openai import OpenAI
 load_dotenv()
 
 
-DEFAULT_TIMEOUT_S = 180.0
+DEFAULT_TIMEOUT_S = 600.0
 
 
 def get_client(*, timeout: float = DEFAULT_TIMEOUT_S) -> OpenAI:
@@ -42,12 +42,21 @@ def get_model() -> str:
     return os.environ.get("NRP_MODEL", "qwen3")
 
 
-def complete(prompt: str, system: str, *, temperature: float = 0.0, max_tokens: int = 8192) -> str:
+def complete(prompt: str, system: str, *, temperature: float = 0.0, max_tokens: int = 16000) -> str:
     """NRP's hosted qwen3 is a reasoning model: it spends completion tokens on
     a hidden `reasoning` field before `content`, so max_tokens must budget for
     both or `content` comes back None on truncation (finish_reason='length').
     Returns '' rather than None so callers (text_to_grid) treat it as a
     missed answer instead of crashing.
+
+    Confirmed empirically on ARC-AGI-2 eval tasks: even 8192 tokens and 272s
+    of wall-clock time were sometimes not enough for this model to finish
+    reasoning and emit any content at all (finish_reason='length', content
+    empty) -- this is a real finding about reasoning-token exhaustion on
+    hard tasks, not an infra bug. Bumped the default budget to 16000 and
+    DEFAULT_TIMEOUT_S to 600s to give it a fair chance; some tasks may still
+    exhaust the budget, which should be recorded as a result (reasoning
+    never converged), not papered over.
     """
     client = get_client()
     response = client.chat.completions.create(

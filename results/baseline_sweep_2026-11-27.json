@@ -9,5 +9,137 @@
     "elapsed_s": 180.6,
     "error": "APITimeoutError: Request timed out.",
     "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "135a2760",
+    "test_idx": 0,
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.4,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "136b0064",
+    "test_idx": 0,
+    "depth_bucket": "UNSURE",
+    "context_dependent": "UNSURE",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.2,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "13e47133",
+    "test_idx": 0,
+    "depth_bucket": "4",
+    "context_dependent": "no",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.4,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "13e47133",
+    "test_idx": 1,
+    "depth_bucket": "4",
+    "context_dependent": "no",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.3,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "142ca369",
+    "test_idx": 0,
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.3,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "142ca369",
+    "test_idx": 1,
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.4,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "16b78196",
+    "test_idx": 0,
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.2,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "16de56c4",
+    "test_idx": 0,
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.3,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "16de56c4",
+    "test_idx": 1,
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.3,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "1818057f",
+    "test_idx": 0,
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.3,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "195c6913",
+    "test_idx": 0,
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.4,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
+  },
+  {
+    "task_id": "195c6913",
+    "test_idx": 1,
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "correct": false,
+    "parsed_grid": false,
+    "elapsed_s": 180.3,
+    "error": "APITimeoutError: Request timed out.",
+    "raw_completion_excerpt": ""
   }
 ]
