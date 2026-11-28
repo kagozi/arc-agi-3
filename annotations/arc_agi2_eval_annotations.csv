@@ -23,8 +23,8 @@ task_id,n_train_pairs,max_input_cells,depth_bucket,context_dependent,notes,annot
 2c181942,3,500,4,yes,"Several small colored blob shapes scattered on a background; pairs of nearby shapes slide/gravitate toward each other until adjacent, then the result is rendered at the merged position (gravity/snap-together style). Non-paired shapes appear to vanish. Which shapes pair with which, and how far each must move, depends entirely on per-instance positions.",claude-seed-pass-1
 2d0172a1,4,500,3,yes,"A sprawling maze/spiral-like pattern with irregular noise branches; output crops to a smaller, more regular/symmetric core sub-pattern, discarding the branches. Moderate confidence on the exact extraction criterion (branch-removal vs. a specific crop rule), but the extracted region's position/size clearly varies per instance and must be located via content.",claude-seed-pass-1
 31f7f899,3,225,,,,
-332f06d7,4,256,,,,
-35ab12c3,3,400,,,,
+332f06d7,4,256,4,yes,Regular tiled/path pattern with a small occluded hole (background-color gap); output fills the hole using the pattern's own local regularity -- same family as 0934a4d8/2b83f449/135a2760 (symmetry/periodicity repair). Hole position/shape and the correct fill content vary per instance.,claude-seed-pass-1
+35ab12c3,3,400,4,yes,"Scattered isolated colored marker dots; output draws connecting paths/lines between related pairs of markers (straight, diagonal, or staircase-shaped depending on relative position). Same family as 16de56c4/247ef758/142ca369 (marker-pairing + connection). Which markers pair and the resulting path shape vary entirely per instance.",claude-seed-pass-1
 36a08778,6,240,,,,
 38007db0,2,475,,,,
 3a25b0d8,2,484,,,,
