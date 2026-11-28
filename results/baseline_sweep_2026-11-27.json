@@ -6,8 +6,8 @@
     "context_dependent": "yes",
     "correct": false,
     "parsed_grid": false,
-    "elapsed_s": 180.6,
-    "error": "APITimeoutError: Request timed out.",
+    "elapsed_s": 276.8,
+    "error": null,
     "raw_completion_excerpt": ""
   },
   {
@@ -17,8 +17,8 @@
     "context_dependent": "yes",
     "correct": false,
     "parsed_grid": false,
-    "elapsed_s": 180.4,
-    "error": "APITimeoutError: Request timed out.",
+    "elapsed_s": 358.9,
+    "error": null,
     "raw_completion_excerpt": ""
   },
   {
@@ -28,9 +28,9 @@
     "context_dependent": "UNSURE",
     "correct": false,
     "parsed_grid": false,
-    "elapsed_s": 180.2,
-    "error": "APITimeoutError: Request timed out.",
-    "raw_completion_excerpt": ""
+    "elapsed_s": 373.3,
+    "error": null,
+    "raw_completion_excerpt": "\n\n[\n  [0, 0, 5, 0, 0, 0, 0],\n  [0, 0, 1, 1, 1, 0, 0],\n  [0, 0, 0, 2, 2, 0, 0],\n  [0, 0, 0, 6, 0, 0, 0],\n  [0, 0, 0, 6, 0, 0, 0],\n  [3, 3, 3, 3, 0, 0, 0],\n  [6, 0, 0, 0, 0, 0, 0],\n  [6, 0, 0, 0, 0, 0, 0],\n  [1, 1, 1, 0, 0, 0, 0],\n  [0, 0, 1, 1, 1, 0, 0],\n  [0, 0, 0, 0, 6, 0, 0],\n  [0, 0, 0, 0, 6, 0, "
   },
   {
     "task_id": "13e47133",
@@ -39,8 +39,8 @@
     "context_dependent": "no",
     "correct": false,
     "parsed_grid": false,
-    "elapsed_s": 180.4,
-    "error": "APITimeoutError: Request timed out.",
+    "elapsed_s": 339.0,
+    "error": null,
     "raw_completion_excerpt": ""
   },
   {
@@ -50,8 +50,8 @@
     "context_dependent": "no",
     "correct": false,
     "parsed_grid": false,
-    "elapsed_s": 180.3,
-    "error": "APITimeoutError: Request timed out.",
+    "elapsed_s": 250.0,
+    "error": "InternalServerError: <html><body><h1>502 Bad Gateway</h1>\nThe server returned an invalid or incomplete response.\n</body></html>",
     "raw_completion_excerpt": ""
   },
   {
@@ -61,8 +61,8 @@
     "context_dependent": "yes",
     "correct": false,
     "parsed_grid": false,
-    "elapsed_s": 180.3,
-    "error": "APITimeoutError: Request timed out.",
+    "elapsed_s": 320.9,
+    "error": null,
     "raw_completion_excerpt": ""
   },
   {
@@ -72,74 +72,8 @@
     "context_dependent": "yes",
     "correct": false,
     "parsed_grid": false,
-    "elapsed_s": 180.4,
-    "error": "APITimeoutError: Request timed out.",
-    "raw_completion_excerpt": ""
-  },
-  {
-    "task_id": "16b78196",
-    "test_idx": 0,
-    "depth_bucket": "4",
-    "context_dependent": "yes",
-    "correct": false,
-    "parsed_grid": false,
-    "elapsed_s": 180.2,
-    "error": "APITimeoutError: Request timed out.",
-    "raw_completion_excerpt": ""
-  },
-  {
-    "task_id": "16de56c4",
-    "test_idx": 0,
-    "depth_bucket": "3",
-    "context_dependent": "yes",
-    "correct": false,
-    "parsed_grid": false,
-    "elapsed_s": 180.3,
-    "error": "APITimeoutError: Request timed out.",
-    "raw_completion_excerpt": ""
-  },
-  {
-    "task_id": "16de56c4",
-    "test_idx": 1,
-    "depth_bucket": "3",
-    "context_dependent": "yes",
-    "correct": false,
-    "parsed_grid": false,
-    "elapsed_s": 180.3,
-    "error": "APITimeoutError: Request timed out.",
-    "raw_completion_excerpt": ""
-  },
-  {
-    "task_id": "1818057f",
-    "test_idx": 0,
-    "depth_bucket": "3",
-    "context_dependent": "yes",
-    "correct": false,
-    "parsed_grid": false,
-    "elapsed_s": 180.3,
-    "error": "APITimeoutError: Request timed out.",
-    "raw_completion_excerpt": ""
-  },
-  {
-    "task_id": "195c6913",
-    "test_idx": 0,
-    "depth_bucket": "4",
-    "context_dependent": "yes",
-    "correct": false,
-    "parsed_grid": false,
-    "elapsed_s": 180.4,
-    "error": "APITimeoutError: Request timed out.",
-    "raw_completion_excerpt": ""
-  },
-  {
-    "task_id": "195c6913",
-    "test_idx": 1,
-    "depth_bucket": "4",
-    "context_dependent": "yes",
-    "correct": false,
-    "parsed_grid": false,
-    "elapsed_s": 180.3,
-    "error": "APITimeoutError: Request timed out.",
+    "elapsed_s": 305.7,
+    "error": null,
     "raw_completion_excerpt": ""
   }
 ]
