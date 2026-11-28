@@ -17,11 +17,18 @@ Usage (inside the NRP job container):
 """
 import argparse
 import json
+import time
 from pathlib import Path
 
 import torch
 from peft import LoraConfig, get_peft_model
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from transformers import (
+    AutoModelForCausalLM,
+    AutoTokenizer,
+    BitsAndBytesConfig,
+    StoppingCriteria,
+    StoppingCriteriaList,
+)
 
 from src.harness.prompt import SYSTEM_PROMPT, build_task_prompt
 from src.harness.score import score_task
@@ -103,16 +110,36 @@ def train_one_task(
         print(f"epoch {epoch}: last-batch loss {outputs.loss.item():.4f}")
 
 
-def evaluate_task(task: dict, model, tokenizer, *, max_new_tokens: int = 2048) -> dict:
+class _WallClockStop(StoppingCriteria):
+    """Forces generation to stop after `max_seconds` wall-clock time, in
+    addition to max_new_tokens. Found empirically on a multi-task NRP eval
+    run: with no per-call bound, one task's generation ran for 35+ minutes
+    (GPU at 99% the whole time -- genuinely computing, not hung, but still
+    an unacceptable amount of wall clock for one task in a sweep). A plain
+    Python-level timeout can't safely interrupt an in-flight CUDA op, so
+    this checks wall clock between generation steps instead."""
+
+    def __init__(self, max_seconds: float):
+        self.deadline = time.monotonic() + max_seconds
+
+    def __call__(self, input_ids, scores, **kwargs) -> bool:
+        return time.monotonic() > self.deadline
+
+
+def evaluate_task(
+    task: dict, model, tokenizer, *, max_new_tokens: int = 2048, max_seconds_per_call: float = 180.0
+) -> dict:
     model.eval()
     device = next(model.parameters()).device
     results = []
     for test_pair in task["test"]:
         prompt = f"{SYSTEM_PROMPT}\n\n{build_task_prompt(task['train'], test_pair['input'])} "
         input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
+        stopping_criteria = StoppingCriteriaList([_WallClockStop(max_seconds_per_call)])
         with torch.no_grad():
             generated = model.generate(
-                input_ids, max_new_tokens=max_new_tokens, do_sample=False
+                input_ids, max_new_tokens=max_new_tokens, do_sample=False,
+                stopping_criteria=stopping_criteria,
             )
         completion = tokenizer.decode(generated[0, input_ids.shape[1]:], skip_special_tokens=True)
         predicted = text_to_grid(completion)
