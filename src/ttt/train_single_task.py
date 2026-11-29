@@ -36,6 +36,11 @@ from src.harness.serialize import grid_to_text, text_to_grid
 from src.ttt.augment import build_ttt_training_set
 
 
+class TaskTooLargeError(Exception):
+    """Raised when a task's grids produce sequences too long for the
+    current compute budget -- a real constraint to report, not a bug."""
+
+
 def load_model_and_tokenizer(base_model: str, *, use_4bit: bool):
     tokenizer = AutoTokenizer.from_pretrained(base_model)
     quant_config = (
@@ -70,10 +75,24 @@ def load_model_and_tokenizer(base_model: str, *, use_4bit: bool):
     return model, tokenizer
 
 
-def build_training_examples(tokenizer, synthetic_tasks: list[dict]) -> list[dict]:
+#  Found empirically on the real NRP sweep: 0934a4d8 (four 30x30-grid train
+#  pairs) OOM'd a 32GB GPU asking for a single 6.34GB allocation, 5.9s in --
+#  before training even logged its first epoch, so this isn't activation
+#  creep gradient checkpointing can fix. It's sequence-length-bound: the
+#  lm_head logits tensor is (seq_len x vocab_size) regardless of
+#  checkpointing, and Qwen2.5's vocab is ~152k. Filter out synthetic
+#  examples whose tokenized length exceeds a safe budget instead of letting
+#  one oversized task crash the whole sweep.
+MAX_TRAIN_SEQ_LEN = 4096
+
+
+def build_training_examples(
+    tokenizer, synthetic_tasks: list[dict], *, max_seq_len: int = MAX_TRAIN_SEQ_LEN
+) -> list[dict]:
     """Each synthetic task -> one training example: prompt (train pairs +
     held-out test input, masked from the loss) + target completion (the
     held-out test output, trained on), matching marc's train_on_input=False.
+    Examples longer than max_seq_len are dropped (see MAX_TRAIN_SEQ_LEN).
     """
     examples = []
     for task in synthetic_tasks:
@@ -83,6 +102,8 @@ def build_training_examples(tokenizer, synthetic_tasks: list[dict]) -> list[dict
 
         prompt_ids = tokenizer(f"{SYSTEM_PROMPT}\n\n{prompt} ", add_special_tokens=False)["input_ids"]
         full_ids = tokenizer(full_text, add_special_tokens=False)["input_ids"]
+        if len(full_ids) > max_seq_len:
+            continue
 
         labels = [-100] * len(prompt_ids) + full_ids[len(prompt_ids):]
         examples.append({"input_ids": full_ids, "labels": labels})
@@ -115,7 +136,11 @@ def train_one_task(
     synthetic_tasks = build_ttt_training_set(task["train"], seed=seed)
     examples = build_training_examples(tokenizer, synthetic_tasks)
     if not examples:
-        raise RuntimeError("No training examples constructed -- check augment.py / task format.")
+        raise TaskTooLargeError(
+            f"All {len(synthetic_tasks)} synthetic examples exceeded "
+            f"MAX_TRAIN_SEQ_LEN={MAX_TRAIN_SEQ_LEN} tokens -- task's grids are "
+            "too large for this compute budget, not a code bug."
+        )
 
     optimizer = torch.optim.AdamW(
         (p for p in model.parameters() if p.requires_grad), lr=learning_rate
@@ -150,8 +175,15 @@ class _WallClockStop(StoppingCriteria):
         return time.monotonic() > self.deadline
 
 
+# Same sequence-length-bound OOM risk as training (see MAX_TRAIN_SEQ_LEN):
+# prompt length drives prefill memory and KV-cache size. Skip generation
+# on a too-long prompt (recorded as wrong + flagged) rather than risk OOM.
+MAX_EVAL_PROMPT_LEN = 4096
+
+
 def evaluate_task(
-    task: dict, model, tokenizer, *, max_new_tokens: int = 2048, max_seconds_per_call: float = 180.0
+    task: dict, model, tokenizer, *, max_new_tokens: int = 2048, max_seconds_per_call: float = 180.0,
+    max_prompt_len: int = MAX_EVAL_PROMPT_LEN,
 ) -> dict:
     model.eval()
     device = next(model.parameters()).device
@@ -159,6 +191,12 @@ def evaluate_task(
     for test_pair in task["test"]:
         prompt = f"{SYSTEM_PROMPT}\n\n{build_task_prompt(task['train'], test_pair['input'])} "
         input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
+        if input_ids.shape[1] > max_prompt_len:
+            results.append({
+                "correct": False, "raw_completion": "",
+                "skipped": f"prompt_len={input_ids.shape[1]} exceeds max_prompt_len={max_prompt_len}",
+            })
+            continue
         stopping_criteria = StoppingCriteriaList([_WallClockStop(max_seconds_per_call)])
         with torch.no_grad():
             generated = model.generate(

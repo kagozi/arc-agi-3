@@ -26,7 +26,12 @@ from pathlib import Path
 import torch
 from peft import LoraConfig, get_peft_model
 
-from src.ttt.train_single_task import evaluate_task, load_model_and_tokenizer, train_one_task
+from src.ttt.train_single_task import (
+    TaskTooLargeError,
+    evaluate_task,
+    load_model_and_tokenizer,
+    train_one_task,
+)
 
 LORA_CONFIG = LoraConfig(
     r=128,
@@ -64,6 +69,7 @@ def run(args) -> None:
 
         start = time.monotonic()
         error = None
+        too_large = False
         after_ttt = None
         try:
             lora_model = get_peft_model(base_model, LORA_CONFIG)
@@ -73,6 +79,15 @@ def run(args) -> None:
                 max_new_tokens=args.max_new_tokens, max_seconds_per_call=args.max_seconds_per_call,
             )
             base_model = lora_model.unload()
+        except TaskTooLargeError as e:
+            # A real compute-budget constraint, not a bug -- record distinctly
+            # from a genuine error so the analysis doesn't conflate the two.
+            too_large = True
+            error = str(e)
+            try:
+                base_model = lora_model.unload()
+            except Exception:  # noqa: BLE001
+                pass
         except Exception as e:  # noqa: BLE001 -- one bad task must not kill the whole run
             error = f"{type(e).__name__}: {e}"
             # Best-effort recovery: try to get back to a clean base model so
@@ -91,15 +106,16 @@ def run(args) -> None:
                 "task_id": task_id, "depth_bucket": row["depth_bucket"],
                 "context_dependent": row["context_dependent"],
                 "n_correct": 0, "n_test": len(task["test"]), "error": error,
+                "too_large_for_budget": too_large,
                 "elapsed_s": round(elapsed, 1),
             })
-            status = f"ERROR ({error})"
+            status = f"TOO_LARGE ({error})" if too_large else f"ERROR ({error})"
         else:
             results.append({
                 "task_id": task_id, "depth_bucket": row["depth_bucket"],
                 "context_dependent": row["context_dependent"],
                 "n_correct": after_ttt["n_correct"], "n_test": after_ttt["n_test"],
-                "error": None, "elapsed_s": round(elapsed, 1),
+                "error": None, "too_large_for_budget": False, "elapsed_s": round(elapsed, 1),
                 "details": after_ttt["details"],
             })
             status = f"{after_ttt['n_correct']}/{after_ttt['n_test']}"
