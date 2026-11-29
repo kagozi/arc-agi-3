@@ -98,6 +98,20 @@ def train_one_task(
     learning_rate: float = 5e-5,
     seed: int = 0,
 ) -> None:
+    # Found empirically on the real multi-task NRP sweep: bf16 (no
+    # quantization) OOM'd a 22GB GPU on EVERY task, including small-grid
+    # ones -- not because the weights don't fit (~15GB), but because
+    # backward-pass activation memory for a 7B model without gradient
+    # checkpointing pushed total usage to ~21.5GB before training even
+    # got past example 1. Enabling checkpointing trades compute for
+    # memory and keeps bf16 precision (avoiding a 4bit-vs-bf16 confound
+    # between this TTT arm and the baseline arm, which is bf16).
+    # enable_input_require_grads() is needed alongside it for LoRA: the
+    # base embeddings are frozen, and without this, checkpointing can
+    # break gradient flow back to the LoRA adapter layers.
+    model.gradient_checkpointing_enable()
+    model.enable_input_require_grads()
+
     synthetic_tasks = build_ttt_training_set(task["train"], seed=seed)
     examples = build_training_examples(tokenizer, synthetic_tasks)
     if not examples:
