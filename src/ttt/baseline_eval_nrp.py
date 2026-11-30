@@ -24,7 +24,7 @@ from pathlib import Path
 
 from src.harness.score import score_task
 from src.harness.serialize import text_to_grid
-from src.ttt.train_single_task import load_model_and_tokenizer, evaluate_task
+from src.ttt.train_single_task import load_model_and_tokenizer, evaluate_task, evaluate_task_tta
 
 
 def load_annotated_tasks(annotations_csv: Path) -> list[dict]:
@@ -51,7 +51,8 @@ def run(args) -> None:
 
         start = time.monotonic()
         try:
-            eval_result = evaluate_task(task, model, tokenizer, max_new_tokens=args.max_new_tokens)
+            eval_fn = evaluate_task_tta if args.tta else evaluate_task
+            eval_result = eval_fn(task, model, tokenizer, max_new_tokens=args.max_new_tokens)
             error = None
         except Exception as e:  # noqa: BLE001 -- one bad task must not kill the whole run
             eval_result = None
@@ -113,4 +114,10 @@ if __name__ == "__main__":
     parser.add_argument("--base_model", default="Qwen/Qwen2.5-7B-Instruct")
     parser.add_argument("--use_4bit", action="store_true")
     parser.add_argument("--max_new_tokens", type=int, default=3000)
+    parser.add_argument(
+        "--tta", action="store_true",
+        help="Test-time augmentation + voting (8 geometric views, vote, "
+        "top-2 as our 2 attempts) instead of single-sample greedy decoding. "
+        "Literature reports ~+11pp on ARC-AGI-1 from this alone.",
+    )
     run(parser.parse_args())

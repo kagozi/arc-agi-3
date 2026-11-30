@@ -193,32 +193,96 @@ class _WallClockStop(StoppingCriteria):
 MAX_EVAL_PROMPT_LEN = 4096
 
 
+def _generate_grid(
+    train_pairs: list, test_input, model, tokenizer, *, max_new_tokens: float, max_seconds_per_call: float,
+    max_prompt_len: int,
+) -> tuple:
+    """Shared generate-and-parse step used by both plain and TTA
+    evaluation. Returns (predicted_grid_or_None, raw_completion,
+    skipped_reason_or_None)."""
+    device = next(model.parameters()).device
+    prompt = f"{SYSTEM_PROMPT}\n\n{build_task_prompt(train_pairs, test_input)} "
+    input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
+    if input_ids.shape[1] > max_prompt_len:
+        return None, "", f"prompt_len={input_ids.shape[1]} exceeds max_prompt_len={max_prompt_len}"
+    stopping_criteria = StoppingCriteriaList([_WallClockStop(max_seconds_per_call)])
+    with torch.no_grad():
+        generated = model.generate(
+            input_ids, max_new_tokens=max_new_tokens, do_sample=False,
+            stopping_criteria=stopping_criteria,
+        )
+    completion = tokenizer.decode(generated[0, input_ids.shape[1]:], skip_special_tokens=True)
+    return text_to_grid(completion), completion, None
+
+
 def evaluate_task(
     task: dict, model, tokenizer, *, max_new_tokens: int = 2048, max_seconds_per_call: float = 180.0,
     max_prompt_len: int = MAX_EVAL_PROMPT_LEN,
 ) -> dict:
     model.eval()
-    device = next(model.parameters()).device
     results = []
     for test_pair in task["test"]:
-        prompt = f"{SYSTEM_PROMPT}\n\n{build_task_prompt(task['train'], test_pair['input'])} "
-        input_ids = tokenizer(prompt, return_tensors="pt").input_ids.to(device)
-        if input_ids.shape[1] > max_prompt_len:
-            results.append({
-                "correct": False, "raw_completion": "",
-                "skipped": f"prompt_len={input_ids.shape[1]} exceeds max_prompt_len={max_prompt_len}",
-            })
+        predicted, completion, skipped = _generate_grid(
+            task["train"], test_pair["input"], model, tokenizer,
+            max_new_tokens=max_new_tokens, max_seconds_per_call=max_seconds_per_call,
+            max_prompt_len=max_prompt_len,
+        )
+        if skipped:
+            results.append({"correct": False, "raw_completion": "", "skipped": skipped})
             continue
-        stopping_criteria = StoppingCriteriaList([_WallClockStop(max_seconds_per_call)])
-        with torch.no_grad():
-            generated = model.generate(
-                input_ids, max_new_tokens=max_new_tokens, do_sample=False,
-                stopping_criteria=stopping_criteria,
-            )
-        completion = tokenizer.decode(generated[0, input_ids.shape[1]:], skip_special_tokens=True)
-        predicted = text_to_grid(completion)
         correct = score_task([predicted], test_pair["output"])
         results.append({"correct": correct, "raw_completion": completion[:500]})
+    return {"n_correct": sum(r["correct"] for r in results), "n_test": len(results), "details": results}
+
+
+def evaluate_task_tta(
+    task: dict, model, tokenizer, *, max_new_tokens: int = 2048, max_seconds_per_call: float = 180.0,
+    max_prompt_len: int = MAX_EVAL_PROMPT_LEN, augmenter_names: list = None,
+) -> dict:
+    """Test-time augmentation + voting: apply each geometric transform to
+    the whole task (preserving the demonstrated rule), predict under each
+    view, map the prediction back to the original orientation, and use the
+    2 most-voted distinct grids as our 2 allowed attempts (matching the
+    benchmark's own 2-attempt convention exactly, rather than bolting voting
+    on separately). Literature on ARC-AGI-1 reports TTA+voting alone adds
+    ~11pp over single-pass greedy decoding -- our baseline (plain
+    evaluate_task) never had this, so the 0% result it produced is a
+    single-sample greedy floor, not necessarily this model's actual ceiling
+    without any weight updates."""
+    from collections import Counter
+
+    from src.ttt.augment import GEOMETRIC_AUGMENTERS, INVERSE_AUGMENTERS, apply_geometric
+
+    names = augmenter_names or list(GEOMETRIC_AUGMENTERS.keys())
+    model.eval()
+    results = []
+    for test_pair in task["test"]:
+        votes = Counter()
+        n_views_used = 0
+        for name in names:
+            aug_fn = GEOMETRIC_AUGMENTERS[name]
+            transformed_train = [apply_geometric(p, name) for p in task["train"]]
+            transformed_test_input = aug_fn(test_pair["input"])
+            predicted, _completion, skipped = _generate_grid(
+                transformed_train, transformed_test_input, model, tokenizer,
+                max_new_tokens=max_new_tokens, max_seconds_per_call=max_seconds_per_call,
+                max_prompt_len=max_prompt_len,
+            )
+            if skipped or predicted is None:
+                continue
+            inverse_fn = GEOMETRIC_AUGMENTERS[INVERSE_AUGMENTERS[name]]
+            try:
+                inverted = inverse_fn(predicted)
+            except Exception:  # noqa: BLE001 -- a ragged/malformed predicted grid can't be transformed back
+                continue
+            votes[tuple(tuple(row) for row in inverted)] += 1
+            n_views_used += 1
+        ranked = [[list(row) for row in grid] for grid, _ in votes.most_common(2)]
+        correct = score_task(ranked, test_pair["output"])
+        results.append({
+            "correct": correct, "n_views_used": n_views_used,
+            "vote_counts": [c for _, c in votes.most_common(3)],
+        })
     return {"n_correct": sum(r["correct"] for r in results), "n_test": len(results), "details": results}
 
 

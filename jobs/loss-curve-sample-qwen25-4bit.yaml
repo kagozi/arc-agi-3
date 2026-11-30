@@ -1,10 +1,12 @@
 # Small dedicated job: 3 already-known-fast tasks (13e47133, 2d0172a1,
 # 35ab12c3 -- 35-41s each in the earlier 4-bit eval-set sweep), reusing
-# ttt_sweep_nrp.py against a filtered annotations CSV, specifically to get
-# real per-step training-loss curves (src/ttt/train_single_task.py's
-# train_one_task now returns loss_history -- previously only printed, never
-# saved, so no completed run had this before) for the paper's training-curve
-# figure without waiting on the much larger/slower controlled-layer sweep.
+# ttt_sweep_nrp.py against a filtered annotations CSV. Two purposes:
+# 1. Real per-step training-loss curves (train_one_task now returns
+#    loss_history -- previously only printed, never saved).
+# 2. Quick, cheap validation of --tta (test-time augmentation + voting --
+#    literature reports ~+11pp on ARC-AGI-1 from this alone) on real
+#    hardware before committing the much more expensive full eval-set and
+#    controlled-layer reruns to it. "Validate before scale."
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -42,7 +44,8 @@ spec:
                 --epochs 2 \
                 --learning_rate 5e-5 \
                 --max_new_tokens 3000 \
-                --max_seconds_per_call 180
+                --max_seconds_per_call 180 \
+                --tta
           env:
             - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
             - {name: HF_HOME, value: "/checkpoints/hf_cache"}

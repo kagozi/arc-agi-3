@@ -33,6 +33,7 @@ from src.perturb.ladder import build_depth_task
 from src.ttt.train_single_task import (
     TaskTooLargeError,
     evaluate_task,
+    evaluate_task_tta,
     load_model_and_tokenizer,
     train_one_task,
 )
@@ -72,13 +73,14 @@ def run(args) -> None:
         loss_history = None
         try:
             task = build_depth_task(task_id, depth, n_demo=args.n_demo, seed=args.seed)
-            baseline = evaluate_task(
+            eval_fn = evaluate_task_tta if args.tta else evaluate_task
+            baseline = eval_fn(
                 task, base_model, tokenizer,
                 max_new_tokens=args.max_new_tokens, max_seconds_per_call=args.max_seconds_per_call,
             )
             lora_model = get_peft_model(base_model, LORA_CONFIG)
             loss_history = train_one_task(task, lora_model, tokenizer, epochs=args.epochs, learning_rate=args.learning_rate)
-            after_ttt = evaluate_task(
+            after_ttt = eval_fn(
                 task, lora_model, tokenizer,
                 max_new_tokens=args.max_new_tokens, max_seconds_per_call=args.max_seconds_per_call,
             )
@@ -142,4 +144,5 @@ if __name__ == "__main__":
     parser.add_argument("--learning_rate", type=float, default=5e-5)
     parser.add_argument("--max_new_tokens", type=int, default=3000)
     parser.add_argument("--max_seconds_per_call", type=float, default=180.0)
+    parser.add_argument("--tta", action="store_true", help="See baseline_eval_nrp.py --tta.")
     run(parser.parse_args())

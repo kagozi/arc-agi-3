@@ -60,6 +60,20 @@ GEOMETRIC_AUGMENTERS = {
     "transpose": _transpose,
 }
 
+# For test-time augmentation + voting (apply a transform to the input,
+# predict, then map the prediction back to the original orientation before
+# voting across views). Each entry is self-inverse except the two 90-degree
+# rotations, which invert into each other.
+INVERSE_AUGMENTERS = {
+    "identity": "identity",
+    "rotate90": "rotate270",
+    "rotate180": "rotate180",
+    "rotate270": "rotate90",
+    "flip_h": "flip_h",
+    "flip_v": "flip_v",
+    "transpose": "transpose",
+}
+
 
 def _fits(g: Grid) -> bool:
     return len(g) <= MAX_GRID_SIDE and len(g[0]) <= MAX_GRID_SIDE

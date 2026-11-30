@@ -1,4 +1,11 @@
-from .augment import build_ttt_training_set, leave_n_out_tasks, _rotate90, _rotate180
+from .augment import (
+    GEOMETRIC_AUGMENTERS,
+    INVERSE_AUGMENTERS,
+    build_ttt_training_set,
+    leave_n_out_tasks,
+    _rotate90,
+    _rotate180,
+)
 
 
 def test_rotate90_then_four_times_is_identity():
@@ -27,6 +34,15 @@ def test_leave_two_out_requires_more_than_two_pairs():
     out = leave_n_out_tasks(pairs, n=2)
     # only 2 pairs total -> holding out 2 leaves 0 remaining -> no valid synthetic tasks
     assert out == []
+
+
+def test_every_augmenter_inverts_correctly_for_tta():
+    # A rectangular (non-square) grid so dimension-swapping bugs (e.g. in
+    # rotate90/270) would actually show up, not just get masked by symmetry.
+    g = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 0, 1, 2]]
+    for name, fn in GEOMETRIC_AUGMENTERS.items():
+        inverse_fn = GEOMETRIC_AUGMENTERS[INVERSE_AUGMENTERS[name]]
+        assert inverse_fn(fn(g)) == g, f"{name} -> {INVERSE_AUGMENTERS[name]} did not round-trip"
 
 
 def test_build_ttt_training_set_nonempty_and_capped():
