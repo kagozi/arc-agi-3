@@ -1,0 +1,585 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Compositional Depth, Context-Dependence, and Test-Time Training on\\ARC-AGI-2: A Resource-Constrained Empirical Study}
+
+\author{
+\IEEEauthorblockN{Alex Kagozi}
+\IEEEauthorblockA{Independent Research \\
+\texttt{alex.kagozi@coyotes.usd.edu}}
+}
+
+\maketitle
+
+\begin{abstract}
+ARC-AGI-2 was designed to punish exactly the failure modes that let earlier
+systems brute-force ARC-AGI-1: shallow pattern memorization, resistance-free
+search, and context-independent rule application. Test-time training (TTT) --
+briefly fine-tuning a model's parameters on a task's own demonstration pairs
+before predicting its test output -- produced a 6$\times$ accuracy gain on
+ARC-AGI-1 with an 8B model, raising the question of whether the same recipe
+still helps once tasks require deeper composition and context-dependent
+symbol rebinding, and whether it remains practical under a realistic,
+single-consumer-GPU compute budget rather than a research cluster. We study
+this with a two-layer design: a controlled layer built on RE-ARC, where
+verified ground-truth programs let us construct tasks at a precisely known
+composition depth, and an external-validation layer of hand-annotated
+ARC-AGI-2 public evaluation tasks, labeled for composition depth and
+context-dependence. Using a directly-loaded Qwen2.5-7B-Instruct model and
+per-task LoRA TTT on a single $>$20GB GPU, we report two kinds of findings.
+First, a diagnostic result: on 15 annotated ARC-AGI-2 evaluation tasks that
+fit our compute budget (all depth 3--4, 14/15 context-dependent), zero-shot
+baseline accuracy was 0/22 and TTT recovered exactly zero additional correct
+answers (0/22), in contrast to TTT's substantial gains on ARC-AGI-1. Second,
+a methodological result: naive bf16 per-task LoRA TTT on a 7B model reliably
+exceeds a single $20$--$24$GB GPU's memory even with gradient checkpointing,
+for reasons that are sequence-length-bound (the language-model head's
+logits tensor scales with sequence length regardless of activation
+checkpointing) rather than activation-count-bound; 9/24 annotated tasks
+exceeded even a 4096-token training budget outright. We report the exact
+infrastructure fixes required to make this reproducible on free, shared,
+heterogeneous GPU infrastructure, and release our harness, annotations, and
+controlled-layer task selection.
+\end{abstract}
+
+\begin{IEEEkeywords}
+abstract reasoning, ARC-AGI, test-time training, compositional generalization, large language models, low-rank adaptation
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+The Abstraction and Reasoning Corpus (ARC) was introduced as a benchmark of
+fluid intelligence: each task gives a handful of input/output grid pairs
+demonstrating a transformation rule, and the test-taker must infer the rule
+and apply it to a new input \cite{chollet2019measure}. Humans solve the
+original benchmark (ARC-AGI-1) at near-100\%; by the time frontier models
+began saturating it, a successor, ARC-AGI-2, was released specifically to
+restore headroom by stressing deeper multi-step compositionality, richer
+in-context symbolic interpretation, context-dependent rule application, and
+resistance to brute-force search \cite{chollet2025arcagi2}. At release,
+frontier models scored under 5\% on ARC-AGI-2 despite near-100\% human
+performance; a living survey tracking 82 subsequent approaches documents a
+consistent $2$--$3\times$ accuracy drop moving from ARC-AGI-1 to ARC-AGI-2
+across program-synthesis, neurosymbolic, and purely neural method classes
+alike, suggesting the bottleneck is specifically compositional
+generalization, not task difficulty in general \cite{arcliving2026survey}.
+
+Separately, test-time training (TTT) -- briefly fine-tuning a model's
+parameters on a task's own demonstration pairs, via data augmentation and a
+leave-one-out training signal, before generating its test prediction -- was
+shown to produce a $6\times$ accuracy improvement on ARC-AGI-1 with an 8B
+parameter model, reaching 53\% on the public validation set and improving
+the purely-neural state of the art by nearly 25 percentage points
+\cite{akyurek2025ttt}. This raises a direct question that, to our knowledge,
+has not been isolated empirically: \emph{does TTT's benefit persist as task
+composition depth increases and as rule application becomes more
+context-dependent -- the exact axes ARC-AGI-2 was designed to stress -- or
+does it degrade alongside baseline accuracy?} A second, more practical
+question follows immediately for anyone without research-cluster access:
+\emph{is per-task LoRA TTT on a 7B model even tractable on a single
+consumer-class ($\leq$24GB) GPU, and what actually breaks when it is not?}
+
+This paper reports an empirical study of both questions, deliberately scoped
+as a diagnostic study rather than an attempt to maximize ARC-AGI-2 accuracy.
+Our contributions are:
+\begin{enumerate}
+\item A two-layer experimental design -- a \emph{controlled layer} built on
+RE-ARC's verified ground-truth programs \cite{hodel2024rearc}, which lets us
+construct synthetic tasks at a precisely known, objectively measured
+composition depth, and an \emph{external-validation layer} of hand-annotated
+ARC-AGI-2 public evaluation tasks, labeled for composition depth and
+context-dependence against an explicit rubric.
+\item A fully reproducible, single-GPU harness for zero-shot evaluation and
+per-task LoRA TTT on a directly-loaded open-weight model, built natively on
+\texttt{transformers}/\texttt{peft}/\texttt{bitsandbytes} rather than the
+torchtune-based, Llama-specific pipeline of prior TTT work, run entirely on
+free, shared, heterogeneous research-platform GPUs.
+\item A diagnostic finding: on the hardest, most context-dependent annotated
+ARC-AGI-2 evaluation tasks, a 7B instruction model's zero-shot accuracy is
+0/22, and per-task LoRA TTT recovers none of them -- in sharp contrast to
+TTT's documented ARC-AGI-1 gains.
+\item A methodological finding, reported as an explicit part of the
+contribution rather than an appendix footnote: the specific, reproducible
+memory-management failure modes of naive per-task LoRA TTT at this model
+scale, their root causes, and the fixes that actually resolve each one.
+\end{enumerate}
+
+\section{Data}
+\label{sec:data}
+
+An ARC task is a dictionary with a \texttt{train} field (a small number of
+demonstration input/output grid pairs, typically 2--5) and a \texttt{test}
+field (1--3 pairs whose output must be predicted, given only the input).
+Every grid is a rectangular array of integers $0$--$9$, each representing a
+color. A test-taker -- human or machine -- is given two attempts per test
+input and must match the ground-truth grid exactly, including its
+dimensions, to be scored correct \cite{chollet2025arcagi2}.
+
+We draw on three data sources, summarized in Table~\ref{tab:data}.
+
+\begin{table}[htbp]
+\caption{Dataset composition used in this study.}
+\label{tab:data}
+\centering
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Source & Tasks & Role \\
+\midrule
+ARC-AGI-1 / RE-ARC training & 400 & Controlled layer (verified programs) \\
+\quad selected for depth study & 46 & Depth 3--13, correctness-validated \\
+ARC-AGI-2 public training & 1{,}000 & Not used in this study \\
+ARC-AGI-2 public evaluation & 120 & External validation layer \\
+\quad hand-annotated so far & 24 & Depth/context-dependence labeled \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{RE-ARC.} Hodel's RE-ARC project supplies, for every one of
+ARC-AGI-1's 400 original training tasks, a procedural generator (producing
+unlimited fresh input/output instances at controllable difficulty) and an
+independently-authored \emph{verifier} program -- a hand-written sequence of
+DSL primitive calls that reproduces the task's transformation and is
+validated by construction against the generator's own randomized output
+\cite{hodel2024rearc}. This gives us, uniquely among the layers, an
+objective, ground-truth-verified program for every task, which Section
+\ref{sec:methodology} exploits to build a depth-controlled task family.
+
+\textbf{ARC-AGI-2 public evaluation set.} 120 tasks, each solved by at least
+two humans in two attempts or fewer under controlled testing conditions,
+with average human accuracy of 66\% per task \cite{chollet2025arcagi2}. This
+set has no published ground-truth programs; Section~\ref{sec:methodology}
+describes our manual annotation procedure for assigning each task a
+composition-depth bucket and a context-dependence label.
+
+Figure~\ref{fig:sample1} shows a representative ARC-AGI-1 task
+(\texttt{007bbfb7}): a fixed, context-independent fractal-tiling rule that
+every train pair demonstrates identically. Figure~\ref{fig:sample2} shows an
+ARC-AGI-2 evaluation task (\texttt{eee78d87}) with a simple local
+substitution rule. Figure~\ref{fig:sample3} shows a harder ARC-AGI-2
+evaluation task (\texttt{0934a4d8}): the grid is bilaterally symmetric and
+one region is occluded by a solid block of a single noise color (sky blue in
+the figure); the correct output is only the occluded patch, recovered by
+mapping it through the grid's own symmetry. The symmetry axis, occlusion
+position, and occlusion shape all vary independently across train pairs --
+exactly the kind of in-context, content-dependent rule rebinding that
+ARC-AGI-2 was designed to require and that motivates this study.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/sample_arc_agi_1_007bbfb7.pdf}
+\caption{ARC-AGI-1 task \texttt{007bbfb7}: a fixed fractal-tiling rule, identical across train pairs (composition depth 1 in our rubric, not context-dependent).}
+\label{fig:sample1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/sample_arc_agi_2_eee78d87.pdf}
+\caption{ARC-AGI-2 evaluation task \texttt{eee78d87}: a local shape-substitution rule.}
+\label{fig:sample2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/sample_arc_agi_2_0934a4d8.pdf}
+\caption{ARC-AGI-2 evaluation task \texttt{0934a4d8}: symmetry-repair with a per-instance occlusion. Composition depth 4, context-dependent in our rubric.}
+\label{fig:sample3}
+\end{figure}
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{ARC-AGI benchmark lineage.} ARC was proposed as a measure of
+sample-efficient skill acquisition rather than task-specific competence
+\cite{chollet2019measure}. ARC-AGI-2 preserves the task format while
+targeting four specific resistances: deeper multi-step compositionality,
+richer in-context symbolic interpretation, context-dependent rule
+application, and resistance to brute-force search \cite{chollet2025arcagi2}.
+A living survey of 82 ARC-AGI approaches finds this resistance holding in
+practice: program-synthesis, neurosymbolic, and purely neural systems all
+degrade $2$--$3\times$ moving from ARC-AGI-1 to ARC-AGI-2, and ARC Prize 2025
+winners needed hundreds of thousands of synthetic training examples to reach
+24\% on ARC-AGI-2 \cite{arcliving2026survey}. Competitive solvers combining
+LLMs with search or genetic algorithms have since reported up to 76.1\% on
+the public evaluation set \cite{modality_search_arcagi2_2026}, almost always
+with heavy inference-time scaffolding (sampling, voting, programmatic
+search) that is orthogonal to the single-pass, per-task-adaptation question
+this paper asks.
+
+\textbf{Test-time training.} TTT updates a model's parameters at inference
+time using a loss derived from the current input, rather than treating
+inference as a frozen-weight forward pass. Applied to ARC-AGI-1 with
+per-task LoRA adapters trained on leave-one-out-augmented demonstration
+pairs, TTT produced a $6\times$ accuracy gain over a fine-tuned baseline and
+reached 53\% on the public validation set with an 8B model
+\cite{akyurek2025ttt} -- the recipe this paper's TTT arm is modeled on,
+reimplemented natively (Section~\ref{sec:methodology}) rather than reusing
+the original torchtune-based, Llama-specific pipeline. Subsequent work has
+extended TTT along several axes: joint test-time training of a backbone and
+a trainable per-task embedding \cite{taskembed_ttt2026}; consolidating
+multiple reasoning trajectories into a lightweight LoRA adapter via bi-level
+optimization \cite{ttt_consolidate2026}; and a controlled study of
+pretraining and test-time-training compute budgets specifically for
+ARC-style architectures \cite{varc_trm_budget2026}, whose budget-sensitivity
+findings echo our own compute-constraint results in
+Section~\ref{sec:results} despite a different model family. None of this
+prior work isolates composition depth or context-dependence as the
+independent variable predicting TTT's benefit, which is this paper's
+primary empirical question.
+
+\textbf{Compositional generalization and symbol binding.} Work specifically
+on out-of-distribution generalization within the ARC-AGI domain finds
+compositional-dimension shift, not surface difficulty, as the dominant
+source of degradation \cite{ood_arcagi2025}. At a more mechanistic level,
+recent work argues transformers face an architectural bottleneck in
+variable binding: attention can identify which symbol fills which role, but
+feed-forward layers can only approximate rather than exactly compute the
+operation over the bound values, and models exhibit confident, fluent
+failures rather than graceful degradation when binding breaks down
+\cite{comprehension_without_competence2025}. Complementary mechanistic
+accounts describe how in-context symbol processing is actually implemented
+in transformer layers \cite{symbol_mechanisms2024}. These give a concrete
+hypothesis for why TTT -- which adapts weights, not the binding mechanism
+itself -- might fail to close ARC-AGI-2's context-dependent-rebinding gap
+even where it closes ARC-AGI-1's gap; Section~\ref{sec:results}'s null
+result is consistent with, though does not by itself confirm, that account.
+
+\textbf{Base model and adaptation method.} We use Qwen2.5-7B-Instruct
+\cite{qwen2025} as the base model and Low-Rank Adaptation (LoRA)
+\cite{hu2022lora} as the parameter-efficient fine-tuning method underlying
+our TTT implementation.
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Harness}
+Grids are serialized as Python list-literal strings (e.g.\
+\texttt{[[1, 0], [0, 2]]}), the format prior TTT work found to work best
+among several tried \cite{akyurek2025ttt}. A fixed system prompt instructs
+the model to infer the rule from the train pairs and respond with only the
+output grid as JSON. Free-form model output is scanned for the first
+well-formed, rectangular, color-valid nested-list substring; scoring follows
+the benchmark's own two-attempt-per-task convention
+\cite{chollet2025arcagi2}.
+
+\subsection{Controlled layer: a verified, depth-indexed task family}
+For a task to serve as a controlled depth-manipulation substrate, we need a
+program we can truncate at an arbitrary step and execute on fresh inputs. We
+initially used arc-dsl's hand-written \texttt{solve\_<id>} programs for
+this, but found empirically that several of these hardcode the
+\emph{original} ARC-AGI-1 instance's fixed dimensions -- e.g.\ the solver for
+the classic 3$\times$3$\to$9$\times$9 fractal-tiling task literally hardcodes
+an upscale factor of 3 -- and silently produce wrong-shaped output on
+RE-ARC's size-randomized generated inputs (confirmed directly: 0/10 match on
+affected tasks). RE-ARC's own \texttt{verify\_<id>} programs, which are
+validated by construction against the generator's randomized output, do not
+have this problem (10/10 match after switching).
+
+A second, more consequential finding: truncating a verifier program at an
+arbitrary assignment step usually does \emph{not} yield a grid. Most DSL
+programs build up non-grid intermediate representations -- index sets,
+object sets -- through most of their steps and only materialize an actual
+grid in the final step or two (e.g.\ via a terminal \texttt{paint} or
+\texttt{fill} call). Checked directly across an initial 47-task selection
+made using raw program length as the depth proxy, 13/47 tasks turned out to
+have only one grid-valid truncation point -- the final output -- meaning no
+usable depth ladder at all. We therefore redefine the controlled layer's
+depth metric as the count of assignment steps whose truncated output is
+actually grid-shaped (\emph{usable depth}), checked for stability across
+three independent generator samples per task. Computed across all 400
+RE-ARC tasks, 175/398 have usable depth $\geq 3$. From these we select 46
+tasks via stratified sampling across the full usable-depth range (3--13,
+not just the deepest tail) and balanced where possible between a
+context-dependence heuristic (whether the verifier calls a content-selecting
+DSL primitive such as \texttt{argmax}, \texttt{objects}, or
+\texttt{mostcolor}, as opposed to a fixed structural transform such as
+\texttt{hmirror} or \texttt{upscale}); 32/46 selected tasks are
+context-dependent by this heuristic. Every selected task's full-depth
+truncation is confirmed to reproduce the generator's own ground-truth output
+across five independent samples before being trusted (46/50 of an initial
+selection passed this gate outright; four nondeterministic tasks, likely
+tie-breaking in generator/verifier object ordering, were dropped rather than
+chased down).
+
+For a selected task and a chosen depth, we construct a synthetic ARC-style
+task by drawing $n{+}1$ fresh generator instances, truncating the verifier to
+that depth, and using the first $n$ instances as demonstration pairs and the
+last as the held-out test pair -- giving an ARC task whose ground truth is
+exact by construction at a precisely known composition depth.
+
+\subsection{External-validation layer: manual annotation}
+Because the ARC-AGI-2 evaluation set has no public ground-truth programs,
+composition depth and context-dependence are assigned by direct inspection
+against a fixed rubric: composition depth 1--4 (the number of chained
+sub-transformations a human solution requires, from a single fixed
+operation at depth 1 to an open-ended or branching multi-stage program at
+depth 4), and a binary context-dependence flag (whether which
+transformation, or which parameter of one, applies is fixed across train
+pairs versus re-inferred per instance from in-context cues). Annotation
+proceeds by inspecting only the train pairs (never the held-out test pair)
+and recording a one-sentence rule description before assigning both labels;
+tasks whose rule cannot be confidently inferred are marked \texttt{UNSURE}
+rather than forced. 24 of 120 evaluation tasks are annotated at the time of
+writing (Table~\ref{tab:annotation}); a planned blind re-annotation of
+15--20 tasks after a time gap will report inter-annotation agreement before
+these labels are used for any depth-stratified claim beyond the diagnostic
+comparison in Section~\ref{sec:results}.
+
+\begin{table}[htbp]
+\caption{Composition depth and context-dependence of the 24 annotated ARC-AGI-2 evaluation tasks.}
+\label{tab:annotation}
+\centering
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Label & Count \\
+\midrule
+Depth 3 & 6 \\
+Depth 4 & 17 \\
+Depth \texttt{UNSURE} & 1 \\
+\midrule
+Context-dependent: yes & 21 \\
+Context-dependent: no & 2 \\
+Context-dependent: \texttt{UNSURE} & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Test-time training recipe}
+For a task's $N$ demonstration pairs, we construct synthetic fine-tuning
+examples via leave-one-out (and leave-two-out, if leave-one-out yields no
+examples) holdout, each paired with geometric augmentation (the eight
+combinations of 90/180/270$^\circ$ rotation, horizontal/vertical flip, and
+transpose, applied identically to every grid in a synthetic task so the
+demonstrated rule is preserved) and, on top of that, color permutation and
+example-order permutation -- following the augmentation family used in prior
+TTT work \cite{akyurek2025ttt}, capped at 250 synthetic examples per task.
+We reimplement the training loop natively on
+\texttt{transformers}/\texttt{peft}/\texttt{bitsandbytes} rather than reuse
+the original implementation's torchtune-based pipeline, which we found to
+depend on an unmaintained fork and Llama-3-specific checkpoint handling
+incompatible with Qwen2.5. Each synthetic example is tokenized as
+system-prompt $+$ demonstration pairs $+$ held-out input, with the loss
+masked to the held-out output only. A fresh LoRA adapter (rank 128, $\alpha
+= 16$, applied to attention and MLP projections) is trained per task for 2
+epochs at learning rate $5{\times}10^{-5}$, then discarded (unloaded back to
+the clean base model) before the next task, so no cross-task adapter
+contamination can occur.
+
+\subsection{Infrastructure and the compute-budget findings}
+All experiments run as single-GPU Kubernetes jobs on the National Research
+Platform (NRP), a free, shared, multi-institution research computing
+platform, under a uniform node profile (one GPU, $>$20GB memory, Ampere
+architecture or newer). We report the following findings as part of the
+methodological contribution, since each changed what is actually reproducible
+at this model scale and compute budget, not merely what is convenient:
+
+\begin{itemize}
+\item \textbf{Hosted-endpoint reasoning-token exhaustion.} An initial
+baseline sweep used NRP's hosted inference endpoint. We found this hosted
+model (a Qwen3-family reasoning variant) routinely exhausted a
+16{,}000-token completion budget on hidden chain-of-thought without ever
+emitting a final answer on ARC-AGI-2 evaluation tasks, taking up to 450
+seconds per call. We switched to directly loading Qwen2.5-7B-Instruct (a
+non-reasoning instruction model) for both the baseline and TTT arms, which
+both resolved this and -- more importantly -- removed a model-identity
+confound between the two arms.
+\item \textbf{\texttt{device\_map="auto"} deadlock on adapter unload.}
+Loading the base model with \texttt{device\_map="auto"} (accelerate's
+multi-device dispatch, unnecessary on a single-GPU profile) caused a
+confirmed deadlock (\texttt{futex\_wait\_queue}, verified via
+\texttt{/proc/<pid>/wchan}, zero CPU progress) when a PEFT adapter built on
+top of it was \texttt{.unload()}'d between tasks. Loading instead with no
+device map and an explicit \texttt{.to("cuda")} call resolves this for the
+bf16 path; the 4-bit path still requires some device map for quantized
+loading, and we use an explicit single-device map (\texttt{\{"": 0\}}) rather
+than \texttt{"auto"} to reduce but not fully eliminate this risk.
+\item \textbf{Gradient checkpointing is insufficient; the real constraint is
+sequence length.} bf16 training (no quantization) exceeded a 22GB GPU's
+memory on every annotated task attempted, including small-grid ones --
+diagnosed as backward-pass activation memory, and partially mitigated with
+gradient checkpointing plus \texttt{enable\_input\_require\_grads()} (required
+alongside checkpointing when the base model's embeddings are frozen, as under
+LoRA). This still left 13/15 remaining tasks failing with a single
+large (1.3--2.3GB) allocation request a few seconds into training, on a
+tighter 22GB-class node. The root cause is sequence-length-bound rather than
+activation-count-bound: the language-model head's logits tensor has shape
+(sequence length $\times$ vocabulary size), and Qwen2.5's vocabulary is
+approximately 152{,}000 tokens, so this term alone scales linearly with
+sequence length regardless of checkpointing. We filter synthetic training
+examples (and, symmetrically, held-out evaluation prompts) above a
+4{,}096-token budget, with a task recorded as
+\emph{too-large-for-budget} rather than attempted if every synthetic example
+for it is filtered out.
+\item \textbf{4-bit quantization fixes remaining OOMs.} Even under the
+4{,}096-token filter, 13 of 15 surviving tasks still exceeded available
+memory under bf16 training on a 22GB-class node. Switching training (not
+baseline evaluation, which fits comfortably in bf16) to 4-bit quantization
+resolved every remaining case with zero errors. This introduces a real
+precision confound between the bf16 baseline arm and the 4-bit TTT arm,
+which we report explicitly rather than elide; Section~\ref{sec:results}'s
+null result should be read with this confound in mind.
+\end{itemize}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Compute budget in practice}
+Figure~\ref{fig:elapsed} shows per-task wall-clock time on the 24-task
+annotated evaluation set under the 4-bit TTT configuration. The
+too-large-for-budget filter correctly and cheaply (3--5 seconds) excludes
+9/24 tasks before any training is attempted; the 15 tasks that proceed take
+35--525 seconds each (mean 274s), dominated by the per-task LoRA training
+step rather than evaluation.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/eval_set_elapsed_time.pdf}
+\caption{Per-task wall-clock time, 4-bit TTT sweep on the 24 annotated ARC-AGI-2 evaluation tasks.}
+\label{fig:elapsed}
+\end{figure}
+
+\subsection{Baseline and TTT accuracy on the external-validation layer}
+Table~\ref{tab:main_result} reports zero-shot baseline accuracy and
+post-TTT accuracy, matched per task, on the 15 tasks for which TTT
+completed without exceeding the compute budget. Both are 0/22: TTT recovered
+\emph{zero} additional correct test pairs on every single task in this
+subset.
+
+\begin{table}[htbp]
+\caption{Baseline vs.\ TTT accuracy, matched per task, on the 15 annotated ARC-AGI-2 evaluation tasks that fit the compute budget (4-bit TTT).}
+\label{tab:main_result}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& Correct & Total test pairs & Accuracy \\
+\midrule
+Zero-shot baseline & 0 & 22 & 0.0\% \\
+After per-task TTT & 0 & 22 & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We emphasize what this result does and does not show. All 15 tasks are
+annotated composition depth 3 or 4, and 14/15 are context-dependent
+(Table~\ref{tab:annotation} shows the same skew holds for the full
+24-task annotated set); none of our evaluation-layer annotation so far
+includes depth-1/2 or clearly context-independent ARC-AGI-2 evaluation
+tasks, for the incidental reason that alphabetical annotation order has not
+yet surfaced any. We therefore cannot yet distinguish, from this layer
+alone, between two explanations: (a) TTT's benefit specifically degrades
+with composition depth and context-dependence, consistent with the
+symbol-binding account in Section~\ref{sec:related}, or (b) these
+particular ARC-AGI-2 evaluation tasks are simply too hard for a 7B model
+with or without TTT, independent of depth or context-dependence per se. The
+controlled layer (Section~\ref{sec:methodology}) was built specifically to
+resolve this ambiguity by holding task family fixed while varying depth; we
+report its status below.
+
+\subsection{Controlled-layer results}
+\label{sec:controlled_results}
+%% PLACEHOLDER: controlled-layer sweep (46 RE-ARC tasks, shallow vs.\ deep
+%% usable depth per task, 92 (task, depth) combinations) was still running
+%% on NRP's shared, heterogeneous GPU queue at the time of writing. This
+%% section reports whatever subset had completed; see repository for the
+%% final numbers.
+At the time of writing, the controlled-layer sweep (46 tasks $\times$ their
+shallowest and deepest verified usable depth, 92 (task, depth)
+combinations total) was still executing on NRP's shared GPU queue, which we
+have observed to introduce multi-hour scheduling delays independent of
+actual compute time. We report partial or complete results from this sweep,
+and the resulting shallow-vs-deep TTT-benefit comparison within matched
+task families, as an update to this draft rather than delay the
+methodological and diagnostic contributions above on queue availability we
+do not control.
+
+\subsection{Comparison to the broader ARC-AGI-2 landscape}
+Table~\ref{tab:landscape} situates our result against published numbers.
+We stress that these are not apples-to-apples comparisons -- different
+models, compute budgets, and (for the solvers) heavy inference-time
+scaffolding are all confounded with the accuracy differences -- and include
+the table only to make the scale of the gap explicit, not to claim
+competitiveness.
+
+\begin{table}[htbp]
+\caption{Published ARC-AGI-2 accuracy figures compared to this study. Figures from other rows are as reported in cited sources and are not independently reproduced here.}
+\label{tab:landscape}
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+System & ARC-AGI-2 accuracy \\
+\midrule
+Human (avg., per solved task) \cite{chollet2025arcagi2} & 66\% \\
+Frontier models, at ARC-AGI-2 release \cite{chollet2025arcagi2} & $<$5\% \\
+ARC Prize 2025 winner (hundreds of \\
+\quad thousands of synthetic examples) \cite{arcliving2026survey} & 24\% \\
+Best reported solver, heavy search/voting \\
+\quad scaffolding \cite{modality_search_arcagi2_2026} & 76.1\% \\
+\midrule
+\textbf{This work}: Qwen2.5-7B-Instruct, & \\
+\quad zero-shot, 15 hard annotated tasks & 0.0\% \\
+\textbf{This work}: Qwen2.5-7B-Instruct, & \\
+\quad after per-task LoRA TTT, same tasks & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training dynamics}
+%% PLACEHOLDER: real per-step loss curves from a small dedicated job (3
+%% fast annotated tasks) were pending at the time of writing; see
+%% repository for the generated figure once available.
+A small dedicated run on three fast-completing annotated tasks records the
+full per-step LoRA training loss trajectory (not captured by any earlier
+run, which only logged a single end-of-epoch value); we report the
+resulting training curve as an update to this draft once that run completes.
+
+\section{Conclusion}
+
+Under a realistic, single-consumer-GPU compute budget, a 7B open-weight
+instruction model solves none of 22 held-out test pairs from 15 hard,
+mostly context-dependent ARC-AGI-2 evaluation tasks, zero-shot or after
+per-task LoRA test-time training -- in sharp contrast to the large gains TTT
+produced on ARC-AGI-1 with a comparably sized model. This is consistent
+with, though not yet sufficient on its own to confirm, the hypothesis that
+TTT's benefit specifically degrades with composition depth and
+context-dependent rule application, the exact axes ARC-AGI-2 was designed to
+stress; confirming this requires the shallow-depth and context-independent
+comparison points that our controlled RE-ARC layer and continued evaluation-set
+annotation are built to provide, and which were still in progress at the
+time of writing.
+
+Independent of that diagnostic question, we report as a methodological
+contribution the specific, reproducible reasons naive per-task LoRA TTT at
+7B scale is harder to run than it first appears on a single consumer-class
+GPU: an accelerate dispatch-hook deadlock on adapter unloading, a
+sequence-length-bound (not merely activation-count-bound) out-of-memory
+failure mode that gradient checkpointing alone does not fix, and a
+resulting precision confound once 4-bit quantization is used to resolve it.
+We release our harness, depth-verification tooling, task selection, and
+annotations so these findings and fixes are directly reusable by others
+working under similar resource constraints.
+
+Future work includes completing ARC-AGI-2 evaluation-set annotation with a
+deliberate sample toward shallow and context-independent tasks (rather than
+the alphabetical order used so far), finishing and analyzing the controlled
+RE-ARC depth sweep, a blind re-annotation pass to report inter-annotator
+agreement, and -- contingent on finding any task TTT does help on -- a
+mechanistic probe of whether gradient updates are actually reaching the
+model's context-dependent symbol-binding behavior or merely its surface
+output format.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}
