@@ -121,7 +121,13 @@ def train_one_task(
     epochs: int = 2,
     learning_rate: float = 5e-5,
     seed: int = 0,
-) -> None:
+) -> list[float]:
+    """Returns the per-step training loss history. Previously this was only
+    printed (one value per epoch, the last batch's loss) and never saved --
+    found when trying to plot a real training curve for the paper that we
+    had no structured loss data from any completed run. Now returns every
+    step's loss so callers can save/plot the actual curve, not just the
+    final value."""
     # Found empirically on the real multi-task NRP sweep: bf16 (no
     # quantization) OOM'd a 22GB GPU on EVERY task, including small-grid
     # ones -- not because the weights don't fit (~15GB), but because
@@ -151,6 +157,7 @@ def train_one_task(
     model.train()
     device = next(model.parameters()).device
 
+    loss_history = []
     for epoch in range(epochs):
         for example in examples:
             input_ids = torch.tensor([example["input_ids"]], device=device)
@@ -159,7 +166,9 @@ def train_one_task(
             outputs.loss.backward()
             optimizer.step()
             optimizer.zero_grad()
+            loss_history.append(outputs.loss.item())
         print(f"epoch {epoch}: last-batch loss {outputs.loss.item():.4f}")
+    return loss_history
 
 
 class _WallClockStop(StoppingCriteria):

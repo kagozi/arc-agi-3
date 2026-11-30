@@ -71,9 +71,10 @@ def run(args) -> None:
         error = None
         too_large = False
         after_ttt = None
+        loss_history = None
         try:
             lora_model = get_peft_model(base_model, LORA_CONFIG)
-            train_one_task(task, lora_model, tokenizer, epochs=args.epochs, learning_rate=args.learning_rate)
+            loss_history = train_one_task(task, lora_model, tokenizer, epochs=args.epochs, learning_rate=args.learning_rate)
             after_ttt = evaluate_task(
                 task, lora_model, tokenizer,
                 max_new_tokens=args.max_new_tokens, max_seconds_per_call=args.max_seconds_per_call,
@@ -116,7 +117,7 @@ def run(args) -> None:
                 "context_dependent": row["context_dependent"],
                 "n_correct": after_ttt["n_correct"], "n_test": after_ttt["n_test"],
                 "error": None, "too_large_for_budget": False, "elapsed_s": round(elapsed, 1),
-                "details": after_ttt["details"],
+                "details": after_ttt["details"], "loss_history": loss_history,
             })
             status = f"{after_ttt['n_correct']}/{after_ttt['n_test']}"
 

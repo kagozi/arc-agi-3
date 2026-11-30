@@ -69,6 +69,7 @@ def run(args) -> None:
         too_large = False
         baseline = None
         after_ttt = None
+        loss_history = None
         try:
             task = build_depth_task(task_id, depth, n_demo=args.n_demo, seed=args.seed)
             baseline = evaluate_task(
@@ -76,7 +77,7 @@ def run(args) -> None:
                 max_new_tokens=args.max_new_tokens, max_seconds_per_call=args.max_seconds_per_call,
             )
             lora_model = get_peft_model(base_model, LORA_CONFIG)
-            train_one_task(task, lora_model, tokenizer, epochs=args.epochs, learning_rate=args.learning_rate)
+            loss_history = train_one_task(task, lora_model, tokenizer, epochs=args.epochs, learning_rate=args.learning_rate)
             after_ttt = evaluate_task(
                 task, lora_model, tokenizer,
                 max_new_tokens=args.max_new_tokens, max_seconds_per_call=args.max_seconds_per_call,
@@ -114,6 +115,7 @@ def run(args) -> None:
         if after_ttt is not None:
             row["after_ttt_n_correct"] = after_ttt["n_correct"]
             row["after_ttt_n_test"] = after_ttt["n_test"]
+            row["loss_history"] = loss_history
         results.append(row)
 
         if too_large:
