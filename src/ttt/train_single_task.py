@@ -53,14 +53,17 @@ def load_model_and_tokenizer(base_model: str, *, use_4bit: bool):
     # single->20GB-GPU profile. Found empirically: those hooks deadlock
     # (futex_wait, confirmed via /proc/<pid>/wchan) when a PeftModel built on
     # top of them is .unload()'d, which ttt_sweep_nrp.py does once per task.
-    # bitsandbytes 4-bit loading still needs device_map for the quantized
-    # load path, so this fix only applies to the bf16 (use_4bit=False) case
-    # -- which is what every run so far has actually used.
+    # bitsandbytes 4-bit loading still needs SOME device_map, but {"": 0}
+    # (explicit single-device, no multi-device balancing) is used instead of
+    # "auto" -- the goal is avoiding the specific hook installation that
+    # "auto"'s balancing logic triggers, not avoiding device_map entirely.
+    # Unverified whether this fully avoids the same deadlock class; confirm
+    # on the next real 4-bit run before trusting it blindly.
     model = AutoModelForCausalLM.from_pretrained(
         base_model,
         quantization_config=quant_config,
         dtype=torch.bfloat16,
-        device_map="auto" if use_4bit else None,
+        device_map={"": 0} if use_4bit else None,
     )
     if not use_4bit:
         model = model.to("cuda")

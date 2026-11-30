@@ -4,16 +4,33 @@
 # results/baseline-eval-qwen25/results.json (same base model, no TTT) for
 # the actual before/after comparison this project studies.
 #
+# USING 4-BIT NOW, after the bf16 attempt's real results: of 24 tasks, 9
+# cleanly skipped as too-large-for-budget (MAX_TRAIN_SEQ_LEN filter
+# working as intended), but 13/15 remaining still OOM'd a 22GB-class node
+# even under that filter -- bf16 (15GB weights alone) plus backward-pass
+# memory just doesn't fit reliably on the tighter end of our >20GB GPU
+# profile. 4-bit frees ~11GB of weight memory, which should be enough
+# margin. This DOES confound the before/after comparison against the
+# bf16 baseline -- document this honestly in any writeup, don't bury it.
+# Results go to a new ttt-sweep-qwen25-4bit output dir so the earlier
+# bf16 run's partial results (2 real completions, 9 clean skips, 13
+# OOMs) aren't overwritten -- useful as its own data point on compute
+# budget requirements.
+#
+# Also note: load_model_and_tokenizer uses device_map={"":0} (not "auto")
+# for the 4-bit path specifically to avoid the accelerate-hook deadlock
+# found on the bf16 path with device_map="auto" + .unload() -- unverified
+# whether this fully avoids the same deadlock class for 4-bit. Watch the
+# first run closely (GPU util + /proc/<pid>/wchan) rather than trusting
+# it blindly.
+#
 # Prereqs: same PVCs as the other jobs (jobs/arc-agi2-pvc.yaml), code +
 # eval data + annotations re-uploaded onto arc-agi2-code-pvc (see
-# jobs/README.md). NOT using 4-bit quantization -- matches the baseline
-# job's precision so the comparison isn't confounded by it; if this OOMs
-# on the >20GB GPU profile during training (more memory pressure than
-# eval-only), 4-bit is the fallback, with the confound documented.
+# jobs/README.md).
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: arc-agi2-ttt-sweep-qwen25
+  name: arc-agi2-ttt-sweep-qwen25-4bit
   namespace: gnimpieba-dts-lab
 spec:
   backoffLimit: 1
@@ -34,15 +51,16 @@ spec:
           args:
             - |
               set -euo pipefail
-              mkdir -p /results/ttt-sweep-qwen25
-              exec > >(tee -a /results/ttt-sweep-qwen25/run.log) 2>&1
+              mkdir -p /results/ttt-sweep-qwen25-4bit
+              exec > >(tee -a /results/ttt-sweep-qwen25-4bit/run.log) 2>&1
               pip install --no-cache-dir -r /code/requirements.txt
               cd /code
               python -u -m src.ttt.ttt_sweep_nrp \
                 --annotations_csv /code/annotations/arc_agi2_eval_annotations.csv \
                 --eval_dir /code/data/arc_agi_2/evaluation \
-                --output_dir /results/ttt-sweep-qwen25 \
+                --output_dir /results/ttt-sweep-qwen25-4bit \
                 --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
                 --epochs 2 \
                 --learning_rate 5e-5 \
                 --max_new_tokens 3000 \

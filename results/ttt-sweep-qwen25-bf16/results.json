@@ -1,0 +1,258 @@
+[
+  {
+    "task_id": "0934a4d8",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "All 68 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 4.6
+  },
+  {
+    "task_id": "135a2760",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.85 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.24 GiB is free. Including non-PyTorch memory, this process has 20.81 GiB memory in use. Of the allocated memory 20.52 GiB is allocated by PyTorch, and 24.02 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.0
+  },
+  {
+    "task_id": "136b0064",
+    "depth_bucket": "UNSURE",
+    "context_dependent": "UNSURE",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.29 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.16 GiB is free. Including non-PyTorch memory, this process has 20.90 GiB memory in use. Of the allocated memory 20.45 GiB is allocated by PyTorch, and 167.27 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 6.9
+  },
+  {
+    "task_id": "13e47133",
+    "depth_bucket": "4",
+    "context_dependent": "no",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.86 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.15 GiB is free. Including non-PyTorch memory, this process has 20.90 GiB memory in use. Of the allocated memory 20.55 GiB is allocated by PyTorch, and 66.09 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.4
+  },
+  {
+    "task_id": "142ca369",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "All 48 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 4.0
+  },
+  {
+    "task_id": "16b78196",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "All 28 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 3.9
+  },
+  {
+    "task_id": "16de56c4",
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.40 GiB. GPU 0 has a total capacity of 22.06 GiB of which 925.44 MiB is free. Including non-PyTorch memory, this process has 21.15 GiB memory in use. Of the allocated memory 20.69 GiB is allocated by PyTorch, and 175.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 7.9
+  },
+  {
+    "task_id": "1818057f",
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.82 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.27 GiB is free. Including non-PyTorch memory, this process has 20.78 GiB memory in use. Of the allocated memory 20.46 GiB is allocated by PyTorch, and 42.13 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.1
+  },
+  {
+    "task_id": "195c6913",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "All 48 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 4.2
+  },
+  {
+    "task_id": "1ae2feb7",
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 3,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.92 GiB. GPU 0 has a total capacity of 22.06 GiB of which 979.44 MiB is free. Including non-PyTorch memory, this process has 21.10 GiB memory in use. Of the allocated memory 20.73 GiB is allocated by PyTorch, and 83.96 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.1
+  },
+  {
+    "task_id": "20270e3b",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": null,
+    "too_large_for_budget": false,
+    "elapsed_s": 410.2,
+    "details": [
+      {
+        "correct": false,
+        "raw_completion": " ([[4, 4, 4, 4, 4, 4], [4, 1, 4, 1, 4, 1], [4, 1, 4, 1, 4, 1], [4, 1, 4, 1, 4, 1], [4, 1, 4, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1], [1, 4, 1, 1, 1, 1], [1, 4, 1, 1, 1, 1], [1, 4, 1, 1, 1, 1], [1, 4, 4, 4, 1, 1]])"
+      },
+      {
+        "correct": false,
+        "raw_completion": "\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f"
+      }
+    ]
+  },
+  {
+    "task_id": "20a9e565",
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "All 48 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 4.2
+  },
+  {
+    "task_id": "221dfab4",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "All 28 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 3.7
+  },
+  {
+    "task_id": "247ef758",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.78 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.38 GiB is free. Including non-PyTorch memory, this process has 20.67 GiB memory in use. Of the allocated memory 20.33 GiB is allocated by PyTorch, and 51.28 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.0
+  },
+  {
+    "task_id": "269e22fb",
+    "depth_bucket": "4",
+    "context_dependent": "no",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "All 90 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 4.3
+  },
+  {
+    "task_id": "271d71e2",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.75 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.46 GiB is free. Including non-PyTorch memory, this process has 20.59 GiB memory in use. Of the allocated memory 20.25 GiB is allocated by PyTorch, and 58.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.0
+  },
+  {
+    "task_id": "28a6681f",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": null,
+    "too_large_for_budget": false,
+    "elapsed_s": 249.0,
+    "details": [
+      {
+        "correct": false,
+        "raw_completion": " [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [9, 9, 0, 0, 0, 0, 0, 0, 0, 0], [0, 9, 9, 0, 0, 0, 0, 0, 0, 0], [0, 0, 9, 9, 9, 0, 0, 0, 0, 5], [0, 0, 0, 0, 9, 9, 9, 0, 0, 5], [0, 0, 0, 0, 0, 0, 0, 5, 0, 5], [3, 0, 0, 0, 0, 0, 0, 0, 0, 5], [3, 3, 0, 0, 0, 0, 5, 5, 0, 5], [3, 3, 3, 0, 0, 5, 5, 5, 0, 5], [3, 3, 3, 3, 5, 5, 5, 5, 0, 5]]"
+      }
+    ]
+  },
+  {
+    "task_id": "291dc1e1",
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.69 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.64 GiB is free. Including non-PyTorch memory, this process has 20.41 GiB memory in use. Of the allocated memory 20.07 GiB is allocated by PyTorch, and 54.21 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 7.2
+  },
+  {
+    "task_id": "2b83f449",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.49 GiB. GPU 0 has a total capacity of 22.06 GiB of which 683.44 MiB is free. Including non-PyTorch memory, this process has 21.38 GiB memory in use. Of the allocated memory 20.93 GiB is allocated by PyTorch, and 177.30 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 9.9
+  },
+  {
+    "task_id": "2ba387bc",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "All 68 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 6.3
+  },
+  {
+    "task_id": "2c181942",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "All 48 synthetic examples exceeded MAX_TRAIN_SEQ_LEN=4096 tokens -- task's grids are too large for this compute budget, not a code bug.",
+    "too_large_for_budget": true,
+    "elapsed_s": 4.5
+  },
+  {
+    "task_id": "2d0172a1",
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 2.27 GiB. GPU 0 has a total capacity of 22.06 GiB of which 2.24 GiB is free. Including non-PyTorch memory, this process has 19.81 GiB memory in use. Of the allocated memory 19.48 GiB is allocated by PyTorch, and 39.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.5
+  },
+  {
+    "task_id": "332f06d7",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.76 GiB. GPU 0 has a total capacity of 22.06 GiB of which 1.42 GiB is free. Including non-PyTorch memory, this process has 20.63 GiB memory in use. Of the allocated memory 20.27 GiB is allocated by PyTorch, and 70.89 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 4.8
+  },
+  {
+    "task_id": "35ab12c3",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 2.18 GiB. GPU 0 has a total capacity of 22.06 GiB of which 237.44 MiB is free. Including non-PyTorch memory, this process has 21.82 GiB memory in use. Of the allocated memory 21.47 GiB is allocated by PyTorch, and 62.29 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+    "too_large_for_budget": false,
+    "elapsed_s": 5.2
+  }
+]
