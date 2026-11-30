@@ -1,0 +1,70 @@
+# Baseline + per-task LoRA TTT across the RE-ARC controlled layer (46
+# selected tasks, real verified depth 3-13). Answers what the ARC-AGI-2
+# eval-only run couldn't: all 24 annotated eval tasks are depth 3-4, so
+# there was no shallow comparison point. Here every task runs at both its
+# shallowest and deepest usable depth (src/ttt/controlled_layer_sweep_nrp.py),
+# ~92 combos total.
+#
+# Uses 4-bit (same as jobs/ttt-sweep-qwen25-4bit.yaml, same reasoning: bf16
+# doesn't fit reliably on the tighter end of our >20GB GPU profile once
+# training is involved).
+#
+# Prereqs beyond the usual code/annotations upload (jobs/README.md): this
+# job ALSO needs data/re_arc/_upstream/{dsl.py,utils.py,generators.py,
+# verifiers.py} on the code PVC at /code/data/re_arc/_upstream/ --
+# src/perturb/ladder.py imports these at runtime. Not previously uploaded
+# (only src/, annotations/, and the ARC-AGI-2 eval JSON were).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-controlled-layer-sweep-qwen25-4bit
+  namespace: gnimpieba-dts-lab
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: nvidia.com/gpu.memory, operator: Gt, values: ["20000"]}
+                  - {key: nvidia.com/gpu.compute.major, operator: Gt, values: ["7"]}
+      containers:
+        - name: controlled-layer-sweep
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/controlled-layer-qwen25-4bit
+              exec > >(tee -a /results/controlled-layer-qwen25-4bit/run.log) 2>&1
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              python -u -m src.ttt.controlled_layer_sweep_nrp \
+                --selected_tasks /code/src/perturb/selected_tasks.json \
+                --output_dir /results/controlled-layer-qwen25-4bit \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --epochs 2 \
+                --learning_rate 5e-5 \
+                --max_new_tokens 3000 \
+                --max_seconds_per_call 180
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: HF_HOME, value: "/checkpoints/hf_cache"}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: checkpoints, mountPath: /checkpoints}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        - name: checkpoints
+          persistentVolumeClaim: {claimName: arc-agi2-checkpoints-pvc}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-results-pvc}
