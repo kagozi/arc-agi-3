@@ -1,0 +1,62 @@
+# Small dedicated job: 3 already-known-fast tasks (13e47133, 2d0172a1,
+# 35ab12c3 -- 35-41s each in the earlier 4-bit eval-set sweep), reusing
+# ttt_sweep_nrp.py against a filtered annotations CSV, specifically to get
+# real per-step training-loss curves (src/ttt/train_single_task.py's
+# train_one_task now returns loss_history -- previously only printed, never
+# saved, so no completed run had this before) for the paper's training-curve
+# figure without waiting on the much larger/slower controlled-layer sweep.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-loss-curve-sample
+  namespace: gnimpieba-dts-lab
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: nvidia.com/gpu.memory, operator: Gt, values: ["20000"]}
+                  - {key: nvidia.com/gpu.compute.major, operator: Gt, values: ["7"]}
+      containers:
+        - name: loss-curve-sample
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/loss-curve-sample
+              exec > >(tee -a /results/loss-curve-sample/run.log) 2>&1
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              python -u -m src.ttt.ttt_sweep_nrp \
+                --annotations_csv /code/annotations/fast_annotations.csv \
+                --eval_dir /code/data/arc_agi_2/evaluation \
+                --output_dir /results/loss-curve-sample \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --epochs 2 \
+                --learning_rate 5e-5 \
+                --max_new_tokens 3000 \
+                --max_seconds_per_call 180
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: HF_HOME, value: "/checkpoints/hf_cache"}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: checkpoints, mountPath: /checkpoints}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        - name: checkpoints
+          persistentVolumeClaim: {claimName: arc-agi2-checkpoints-pvc}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-results-pvc}
