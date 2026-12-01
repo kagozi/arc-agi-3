@@ -1,0 +1,91 @@
+[
+  {
+    "task_id": "13e47133",
+    "depth_bucket": "4",
+    "context_dependent": "no",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": null,
+    "too_large_for_budget": false,
+    "elapsed_s": 38.4,
+    "details": [
+      {
+        "correct": false,
+        "n_views_used": 0,
+        "vote_counts": []
+      },
+      {
+        "correct": false,
+        "n_views_used": 0,
+        "vote_counts": []
+      }
+    ],
+    "loss_history": [
+      0.12633059918880463,
+      0.12890739738941193,
+      0.1729121208190918,
+      0.16716691851615906,
+      0.1175372302532196,
+      0.1164897158741951,
+      0.1472204327583313,
+      0.13178977370262146
+    ]
+  },
+  {
+    "task_id": "2d0172a1",
+    "depth_bucket": "3",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 2,
+    "error": null,
+    "too_large_for_budget": false,
+    "elapsed_s": 36.3,
+    "details": [
+      {
+        "correct": false,
+        "n_views_used": 0,
+        "vote_counts": []
+      },
+      {
+        "correct": false,
+        "n_views_used": 0,
+        "vote_counts": []
+      }
+    ],
+    "loss_history": [
+      0.3110983669757843,
+      0.3406151831150055,
+      0.20169535279273987,
+      0.2820255160331726,
+      0.2904561460018158,
+      0.18202583491802216
+    ]
+  },
+  {
+    "task_id": "35ab12c3",
+    "depth_bucket": "4",
+    "context_dependent": "yes",
+    "n_correct": 0,
+    "n_test": 1,
+    "error": null,
+    "too_large_for_budget": false,
+    "elapsed_s": 42.0,
+    "details": [
+      {
+        "correct": false,
+        "n_views_used": 0,
+        "vote_counts": []
+      }
+    ],
+    "loss_history": [
+      0.12693804502487183,
+      0.09315773844718933,
+      0.1427588313817978,
+      0.13740697503089905,
+      0.11713337898254395,
+      0.08373364061117172,
+      0.11722245067358017,
+      0.10651003569364548
+    ]
+  }
+]

@@ -259,29 +259,40 @@ def evaluate_task_tta(
     for test_pair in task["test"]:
         votes = Counter()
         n_views_used = 0
+        view_debug = []  # found empirically: a first real run got 0/7 views
+        # on every single test pair across 3 different tasks -- silent
+        # failure, no exception. Capturing why each view failed so the next
+        # run actually explains itself instead of guessing again.
         for name in names:
             aug_fn = GEOMETRIC_AUGMENTERS[name]
             transformed_train = [apply_geometric(p, name) for p in task["train"]]
             transformed_test_input = aug_fn(test_pair["input"])
-            predicted, _completion, skipped = _generate_grid(
+            predicted, completion, skipped = _generate_grid(
                 transformed_train, transformed_test_input, model, tokenizer,
                 max_new_tokens=max_new_tokens, max_seconds_per_call=max_seconds_per_call,
                 max_prompt_len=max_prompt_len,
             )
-            if skipped or predicted is None:
+            if skipped:
+                view_debug.append({"view": name, "outcome": "skipped", "reason": skipped})
+                continue
+            if predicted is None:
+                view_debug.append({"view": name, "outcome": "unparseable", "completion_head": completion[:200]})
                 continue
             inverse_fn = GEOMETRIC_AUGMENTERS[INVERSE_AUGMENTERS[name]]
             try:
                 inverted = inverse_fn(predicted)
-            except Exception:  # noqa: BLE001 -- a ragged/malformed predicted grid can't be transformed back
+            except Exception as e:  # noqa: BLE001 -- a ragged/malformed predicted grid can't be transformed back
+                view_debug.append({"view": name, "outcome": "invert_failed", "error": f"{type(e).__name__}: {e}"})
                 continue
             votes[tuple(tuple(row) for row in inverted)] += 1
             n_views_used += 1
+            view_debug.append({"view": name, "outcome": "voted"})
         ranked = [[list(row) for row in grid] for grid, _ in votes.most_common(2)]
         correct = score_task(ranked, test_pair["output"])
         results.append({
             "correct": correct, "n_views_used": n_views_used,
             "vote_counts": [c for _, c in votes.most_common(3)],
+            "view_debug": view_debug,
         })
     return {"n_correct": sum(r["correct"] for r in results), "n_test": len(results), "details": results}
 
