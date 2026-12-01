@@ -7,28 +7,102 @@
     "n_test": 2,
     "error": null,
     "too_large_for_budget": false,
-    "elapsed_s": 38.4,
+    "elapsed_s": 30.9,
     "details": [
       {
         "correct": false,
         "n_views_used": 0,
-        "vote_counts": []
+        "vote_counts": [],
+        "view_debug": [
+          {
+            "view": "identity",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate90",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate180",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate270",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_h",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_v",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "transpose",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          }
+        ]
       },
       {
         "correct": false,
         "n_views_used": 0,
-        "vote_counts": []
+        "vote_counts": [],
+        "view_debug": [
+          {
+            "view": "identity",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate90",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate180",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate270",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_h",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_v",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "transpose",
+            "outcome": "skipped",
+            "reason": "prompt_len=8393 exceeds max_prompt_len=4096"
+          }
+        ]
       }
     ],
     "loss_history": [
-      0.12633059918880463,
-      0.12890739738941193,
-      0.1729121208190918,
-      0.16716691851615906,
-      0.1175372302532196,
-      0.1164897158741951,
-      0.1472204327583313,
-      0.13178977370262146
+      0.12738746404647827,
+      0.12857651710510254,
+      0.17354927957057953,
+      0.1668214499950409,
+      0.1182965561747551,
+      0.11613336950540543,
+      0.14878951013088226,
+      0.1305493265390396
     ]
   },
   {
@@ -39,26 +113,100 @@
     "n_test": 2,
     "error": null,
     "too_large_for_budget": false,
-    "elapsed_s": 36.3,
+    "elapsed_s": 32.3,
     "details": [
       {
         "correct": false,
         "n_views_used": 0,
-        "vote_counts": []
+        "vote_counts": [],
+        "view_debug": [
+          {
+            "view": "identity",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate90",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate180",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate270",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_h",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_v",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "transpose",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          }
+        ]
       },
       {
         "correct": false,
         "n_views_used": 0,
-        "vote_counts": []
+        "vote_counts": [],
+        "view_debug": [
+          {
+            "view": "identity",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate90",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate180",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate270",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_h",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_v",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "transpose",
+            "outcome": "skipped",
+            "reason": "prompt_len=7789 exceeds max_prompt_len=4096"
+          }
+        ]
       }
     ],
     "loss_history": [
-      0.3110983669757843,
-      0.3406151831150055,
-      0.20169535279273987,
-      0.2820255160331726,
-      0.2904561460018158,
-      0.18202583491802216
+      0.3080751597881317,
+      0.3422415554523468,
+      0.2015468180179596,
+      0.2818393409252167,
+      0.2915414571762085,
+      0.17950604856014252
     ]
   },
   {
@@ -69,23 +217,60 @@
     "n_test": 1,
     "error": null,
     "too_large_for_budget": false,
-    "elapsed_s": 42.0,
+    "elapsed_s": 46.2,
     "details": [
       {
         "correct": false,
         "n_views_used": 0,
-        "vote_counts": []
+        "vote_counts": [],
+        "view_debug": [
+          {
+            "view": "identity",
+            "outcome": "skipped",
+            "reason": "prompt_len=7130 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate90",
+            "outcome": "skipped",
+            "reason": "prompt_len=7130 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate180",
+            "outcome": "skipped",
+            "reason": "prompt_len=7130 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "rotate270",
+            "outcome": "skipped",
+            "reason": "prompt_len=7130 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_h",
+            "outcome": "skipped",
+            "reason": "prompt_len=7130 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "flip_v",
+            "outcome": "skipped",
+            "reason": "prompt_len=7130 exceeds max_prompt_len=4096"
+          },
+          {
+            "view": "transpose",
+            "outcome": "skipped",
+            "reason": "prompt_len=7130 exceeds max_prompt_len=4096"
+          }
+        ]
       }
     ],
     "loss_history": [
-      0.12693804502487183,
-      0.09315773844718933,
-      0.1427588313817978,
-      0.13740697503089905,
-      0.11713337898254395,
-      0.08373364061117172,
-      0.11722245067358017,
-      0.10651003569364548
+      0.12623737752437592,
+      0.09353947639465332,
+      0.14566850662231445,
+      0.13972945511341095,
+      0.11732056736946106,
+      0.0847550481557846,
+      0.11555282026529312,
+      0.10684315860271454
     ]
   }
 ]

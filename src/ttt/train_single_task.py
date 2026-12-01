@@ -190,7 +190,19 @@ class _WallClockStop(StoppingCriteria):
 # Same sequence-length-bound OOM risk as training (see MAX_TRAIN_SEQ_LEN):
 # prompt length drives prefill memory and KV-cache size. Skip generation
 # on a too-long prompt (recorded as wrong + flagged) rather than risk OOM.
-MAX_EVAL_PROMPT_LEN = 4096
+# Found empirically (see git history): this was set to 4096 -- the same
+# value as MAX_TRAIN_SEQ_LEN -- by analogy with the *training* OOM fix,
+# without ever separately validating it for *evaluation*. Evaluation has no
+# backward pass, so its memory profile is fundamentally different: the
+# baseline run (no TTT, no optimizer/adapter state at all) completed real
+# generate() calls on prompts up to ~8300 tokens in bf16 with zero errors.
+# Re-checked the already-reported TTT (4-bit) results against this: 9/22
+# (41%) of that run's "0/22" test-pair evaluations were SILENT SKIPS, not
+# genuine attempts -- an integrity bug in the headline result, not a model
+# finding. Raised well above the max length observed so far (8393) rather
+# than re-guessing a tight bound; let a real OOM (if any) be the signal
+# instead of an unvalidated proactive cutoff.
+MAX_EVAL_PROMPT_LEN = 12000
 
 
 def _generate_grid(
