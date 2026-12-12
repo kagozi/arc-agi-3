@@ -32,9 +32,9 @@ from peft import LoraConfig, get_peft_model
 from src.perturb.ladder import build_depth_task
 from src.ttt.train_single_task import (
     TaskTooLargeError,
-    evaluate_task,
-    evaluate_task_tta,
+    is_fatal_cuda_error,
     load_model_and_tokenizer,
+    select_eval_fn,
     train_one_task,
 )
 
@@ -59,9 +59,11 @@ def run(args) -> None:
     combos = [(tid, d) for tid, m in selected.items() for d in depths_to_run(m["grid_checkpoint_steps"])]
     print(f"Loaded {len(selected)} tasks -> {len(combos)} (task, depth) combos", flush=True)
 
-    model, tokenizer = load_model_and_tokenizer(args.base_model, use_4bit=args.use_4bit)
+    model, tokenizer = load_model_and_tokenizer(
+        args.base_model, use_4bit=args.use_4bit, primer_adapter_path=args.primer_adapter_path,
+    )
     base_model = model.unload()
-    print(f"Loaded {args.base_model} (4bit={args.use_4bit})", flush=True)
+    print(f"Loaded {args.base_model} (4bit={args.use_4bit}, primer={args.primer_adapter_path})", flush=True)
 
     results = []
     for task_id, depth in combos:
@@ -73,7 +75,7 @@ def run(args) -> None:
         loss_history = None
         try:
             task = build_depth_task(task_id, depth, n_demo=args.n_demo, seed=args.seed)
-            eval_fn = evaluate_task_tta if args.tta else evaluate_task
+            eval_fn = select_eval_fn(args.selection)
             baseline = eval_fn(
                 task, base_model, tokenizer,
                 max_new_tokens=args.max_new_tokens, max_seconds_per_call=args.max_seconds_per_call,
@@ -93,6 +95,9 @@ def run(args) -> None:
             except Exception:  # noqa: BLE001
                 pass
         except Exception as e:  # noqa: BLE001 -- one bad combo must not kill the whole run
+            if is_fatal_cuda_error(e):
+                results_path.write_text(json.dumps(results, indent=2))
+                raise
             error = f"{type(e).__name__}: {e}"
             try:
                 base_model = lora_model.unload()
@@ -138,11 +143,15 @@ if __name__ == "__main__":
     parser.add_argument("--output_dir", required=True)
     parser.add_argument("--base_model", default="Qwen/Qwen2.5-7B-Instruct")
     parser.add_argument("--use_4bit", action="store_true")
+    parser.add_argument("--primer_adapter_path", default=None, help="See baseline_eval_nrp.py --primer_adapter_path.")
     parser.add_argument("--n_demo", type=int, default=3)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--learning_rate", type=float, default=5e-5)
     parser.add_argument("--max_new_tokens", type=int, default=3000)
     parser.add_argument("--max_seconds_per_call", type=float, default=180.0)
-    parser.add_argument("--tta", action="store_true", help="See baseline_eval_nrp.py --tta.")
+    parser.add_argument(
+        "--selection", choices=["greedy", "vote", "poe"], default="greedy",
+        help="See baseline_eval_nrp.py --selection.",
+    )
     run(parser.parse_args())

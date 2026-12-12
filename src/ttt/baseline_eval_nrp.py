@@ -24,7 +24,7 @@ from pathlib import Path
 
 from src.harness.score import score_task
 from src.harness.serialize import text_to_grid
-from src.ttt.train_single_task import load_model_and_tokenizer, evaluate_task, evaluate_task_tta
+from src.ttt.train_single_task import load_model_and_tokenizer, select_eval_fn
 
 
 def load_annotated_tasks(annotations_csv: Path) -> list[dict]:
@@ -40,8 +40,10 @@ def run(args) -> None:
     annotated = load_annotated_tasks(Path(args.annotations_csv))
     print(f"Loaded {len(annotated)} annotated tasks", flush=True)
 
-    model, tokenizer = load_model_and_tokenizer(args.base_model, use_4bit=args.use_4bit)
-    print(f"Loaded {args.base_model} (4bit={args.use_4bit})", flush=True)
+    model, tokenizer = load_model_and_tokenizer(
+        args.base_model, use_4bit=args.use_4bit, primer_adapter_path=args.primer_adapter_path,
+    )
+    print(f"Loaded {args.base_model} (4bit={args.use_4bit}, primer={args.primer_adapter_path})", flush=True)
 
     results = []
     for row in annotated:
@@ -51,7 +53,7 @@ def run(args) -> None:
 
         start = time.monotonic()
         try:
-            eval_fn = evaluate_task_tta if args.tta else evaluate_task
+            eval_fn = select_eval_fn(args.selection)
             eval_result = eval_fn(task, model, tokenizer, max_new_tokens=args.max_new_tokens)
             error = None
         except Exception as e:  # noqa: BLE001 -- one bad task must not kill the whole run
@@ -113,11 +115,18 @@ if __name__ == "__main__":
     parser.add_argument("--output_dir", required=True)
     parser.add_argument("--base_model", default="Qwen/Qwen2.5-7B-Instruct")
     parser.add_argument("--use_4bit", action="store_true")
+    parser.add_argument(
+        "--primer_adapter_path", default=None,
+        help="Path to a LoRA adapter saved by src/ttt/prime_finetune.py, "
+        "merged into the base model before evaluation. See CLAUDE.md's "
+        "2026-12-01 scope update.",
+    )
     parser.add_argument("--max_new_tokens", type=int, default=3000)
     parser.add_argument(
-        "--tta", action="store_true",
-        help="Test-time augmentation + voting (8 geometric views, vote, "
-        "top-2 as our 2 attempts) instead of single-sample greedy decoding. "
-        "Literature reports ~+11pp on ARC-AGI-1 from this alone.",
+        "--selection", choices=["greedy", "vote", "poe"], default="greedy",
+        help="greedy: single-sample decoding. vote: evaluate_task_tta's "
+        "majority vote across 7 geometric views. poe: evaluate_task_poe's "
+        "Product-of-Experts log-probability rescoring (arXiv:2505.07859) -- "
+        "see CLAUDE.md's 2026-12-01 scope update.",
     )
     run(parser.parse_args())

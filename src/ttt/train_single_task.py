@@ -41,7 +41,48 @@ class TaskTooLargeError(Exception):
     current compute budget -- a real constraint to report, not a bug."""
 
 
-def load_model_and_tokenizer(base_model: str, *, use_4bit: bool):
+# Found empirically 2026-12-03: a real NRP sweep hit "CUDA driver error:
+# unknown error" on one task, after which every single subsequent task in
+# the same process failed with "RuntimeError: !handles_.at(i) INTERNAL
+# ASSERT FAILED ... CUDACachingAllocator.cpp" -- the CUDA context/allocator
+# was left corrupted for the remainder of the process (8/8 subsequent tasks
+# failed identically, 100%). The per-task try/except in ttt_sweep_nrp.py and
+# controlled_layer_sweep_nrp.py is correct for recoverable per-task failures
+# (a bad synthetic example, an OOM scoped to one task) but actively harmful
+# here: continuing just burns wall-clock on guaranteed failures while
+# recording them as ordinary errors indistinguishable from a real 0-score
+# result unless each row's `error` field is inspected individually. Detect
+# this class of error and re-raise (abort the whole sweep) instead of
+# catching it, so k8s's backoffLimit retry gets a FRESH container and CUDA
+# context rather than limping through the remaining tasks with a dead one.
+_FATAL_CUDA_ERROR_MARKERS = (
+    "CUDA driver error",
+    "CUDACachingAllocator",
+    "INTERNAL ASSERT FAILED",
+    "illegal memory access",
+    "CUDA error",
+)
+
+
+def is_fatal_cuda_error(exc: Exception) -> bool:
+    message = str(exc)
+    return any(marker in message for marker in _FATAL_CUDA_ERROR_MARKERS)
+
+
+def load_model_and_tokenizer(base_model: str, *, use_4bit: bool, primer_adapter_path: str = None):
+    """primer_adapter_path (new 2026-12-01): a LoRA adapter saved by
+    src/ttt/prime_finetune.py -- a scaled-down RE-ARC fine-tune meant to
+    teach the model the ARC grid-serialization I/O format before any
+    per-task TTT begins (see CLAUDE.md's 2026-12-01 scope update for why
+    this was added: per-task TTT applied to a vanilla instruct model with
+    zero exposure to the task format is a confounded experiment). Loaded
+    via PeftModel.from_pretrained + merge_and_unload() so the primed
+    weights become the new "base" before get_peft_model wraps a fresh
+    per-task adapter on top -- same load/unload PEFT lifecycle already
+    proven by ttt_sweep_nrp.py's per-task loop, just merging instead of
+    discarding. merge_and_unload() on a 4-bit-quantized base is supported
+    by peft>=0.21 but UNVERIFIED in this exact pinned-version combination --
+    watch the first real run closely rather than trusting it blindly."""
     tokenizer = AutoTokenizer.from_pretrained(base_model)
     quant_config = (
         BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16)
@@ -67,6 +108,10 @@ def load_model_and_tokenizer(base_model: str, *, use_4bit: bool):
     )
     if not use_4bit:
         model = model.to("cuda")
+    if primer_adapter_path:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, primer_adapter_path)
+        model = model.merge_and_unload()
     lora_config = LoraConfig(
         r=128,
         lora_alpha=16.0,
@@ -307,6 +352,128 @@ def evaluate_task_tta(
             "view_debug": view_debug,
         })
     return {"n_correct": sum(r["correct"] for r in results), "n_test": len(results), "details": results}
+
+
+def _sequence_logprob(
+    train_pairs: list, test_input, candidate_grid, model, tokenizer,
+    *, max_prompt_len: int = MAX_EVAL_PROMPT_LEN,
+) -> float | None:
+    """Teacher-forced sum log-probability of candidate_grid as the answer
+    to (train_pairs, test_input) under the current model -- one forward
+    pass, no generation. Returns None if the sequence exceeds
+    max_prompt_len (same safety bound as generation, cheaper to hit here
+    since there's no autoregressive loop)."""
+    device = next(model.parameters()).device
+    prompt = f"{SYSTEM_PROMPT}\n\n{build_task_prompt(train_pairs, test_input)} "
+    target = grid_to_text(candidate_grid)
+    prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
+    full_ids = tokenizer(prompt + target, add_special_tokens=False)["input_ids"]
+    if len(full_ids) > max_prompt_len:
+        return None
+    input_ids = torch.tensor([full_ids], device=device)
+    with torch.no_grad():
+        logits = model(input_ids=input_ids).logits
+    target_start = len(prompt_ids)
+    # Causal LM: logits at position t-1 predict the token at position t.
+    log_probs = torch.log_softmax(logits[0, target_start - 1:-1].float(), dim=-1)
+    target_ids = input_ids[0, target_start:]
+    token_logprobs = log_probs.gather(1, target_ids.unsqueeze(1)).squeeze(1)
+    return token_logprobs.sum().item()
+
+
+def evaluate_task_poe(
+    task: dict, model, tokenizer, *, max_new_tokens: int = 2048, max_seconds_per_call: float = 180.0,
+    max_prompt_len: int = MAX_EVAL_PROMPT_LEN, augmenter_names: list = None,
+) -> dict:
+    """Product-of-Experts candidate selection (Franzen, Disselhoff &
+    Hartmann 2025, arXiv:2505.07859, the ARC Prize 2024 winning approach):
+    generate one candidate per augmented view (same generation step as
+    evaluate_task_tta), then re-score every DISTINCT candidate by
+    teacher-forcing it through EVERY view and summing log-probabilities
+    (geometric mean of per-view likelihood, in log-space) -- not just
+    counting which view's generation agrees most often.
+
+    Added 2026-12-01 after evaluate_task_tta's majority voting hit exactly
+    the failure mode PoE is designed for: a real validation run produced
+    3-way vote ties (vote_counts=[1,1,1]) with no way to tell which guess
+    the model actually favored. Voting only sees whether views agree;
+    this sees how confident the model is in each candidate under every
+    view, which is what Theorem 4.1 in the paper shows is a provably
+    better estimator than any single-view prediction. See CLAUDE.md's
+    2026-12-01 scope update for the full context."""
+    from src.ttt.augment import GEOMETRIC_AUGMENTERS, INVERSE_AUGMENTERS, apply_geometric
+
+    names = augmenter_names or list(GEOMETRIC_AUGMENTERS.keys())
+    model.eval()
+    results = []
+    for test_pair in task["test"]:
+        candidates: dict = {}
+        view_debug = []
+        for name in names:
+            aug_fn = GEOMETRIC_AUGMENTERS[name]
+            transformed_train = [apply_geometric(p, name) for p in task["train"]]
+            transformed_test_input = aug_fn(test_pair["input"])
+            predicted, completion, skipped = _generate_grid(
+                transformed_train, transformed_test_input, model, tokenizer,
+                max_new_tokens=max_new_tokens, max_seconds_per_call=max_seconds_per_call,
+                max_prompt_len=max_prompt_len,
+            )
+            if skipped:
+                view_debug.append({"view": name, "outcome": "skipped", "reason": skipped})
+                continue
+            if predicted is None:
+                view_debug.append({"view": name, "outcome": "unparseable", "completion_head": completion[:200]})
+                continue
+            inverse_fn = GEOMETRIC_AUGMENTERS[INVERSE_AUGMENTERS[name]]
+            try:
+                inverted = inverse_fn(predicted)
+            except Exception as e:  # noqa: BLE001 -- a ragged/malformed predicted grid can't be transformed back
+                view_debug.append({"view": name, "outcome": "invert_failed", "error": f"{type(e).__name__}: {e}"})
+                continue
+            key = tuple(tuple(row) for row in inverted)
+            candidates.setdefault(key, [list(row) for row in inverted])
+            view_debug.append({"view": name, "outcome": "generated"})
+
+        scored = []
+        for grid in candidates.values():
+            total_logprob = 0.0
+            n_scored = 0
+            for name in names:
+                aug_fn = GEOMETRIC_AUGMENTERS[name]
+                transformed_train = [apply_geometric(p, name) for p in task["train"]]
+                transformed_test_input = aug_fn(test_pair["input"])
+                transformed_candidate = aug_fn(grid)
+                lp = _sequence_logprob(
+                    transformed_train, transformed_test_input, transformed_candidate,
+                    model, tokenizer, max_prompt_len=max_prompt_len,
+                )
+                if lp is not None:
+                    total_logprob += lp
+                    n_scored += 1
+            if n_scored > 0:
+                scored.append((total_logprob, grid))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        ranked = [grid for _, grid in scored[:2]]
+        correct = score_task(ranked, test_pair["output"])
+        results.append({
+            "correct": correct,
+            "n_candidates": len(candidates),
+            "scores": [round(s, 2) for s, _ in scored[:5]],
+            "view_debug": view_debug,
+        })
+    return {"n_correct": sum(r["correct"] for r in results), "n_test": len(results), "details": results}
+
+
+def select_eval_fn(selection: str):
+    """Shared by all three sweep scripts (baseline/ttt/controlled-layer) so
+    `--selection` means the same thing everywhere. "greedy": single-sample
+    decoding, no augmentation. "vote": evaluate_task_tta's majority vote
+    across geometric views. "poe": evaluate_task_poe's Product-of-Experts
+    rescoring (see its docstring) -- the default for any new sweep after
+    the 2026-12-01 scope update, kept alongside "vote" so the paper can
+    report both as a real ablation, matching Table 2/3 in
+    arXiv:2505.07859."""
+    return {"greedy": evaluate_task, "vote": evaluate_task_tta, "poe": evaluate_task_poe}[selection]
 
 
 def main() -> None:
