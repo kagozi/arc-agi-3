@@ -1,0 +1,116 @@
+# Pilot: Qwen2.5-14B-Instruct (4-bit), 4 controlled-layer tasks x
+# shallow+deep depth (8 combos, src/perturb/selected_tasks_pilot4.json).
+# Purpose: get a REAL per-task time and confirm the model fits comfortably
+# before committing to the full 120-task ARC-AGI-2 sweep at this model size
+# -- see paper/archive/PLAN_arc_agi2_reintegration.md step 2.
+#
+# Tried three scheduling paths before this one, all stuck on genuine
+# cluster-wide GPU contention, not selector bugs:
+#   1. nodeAffinity pinned to real A100 products (nvidia.com/gpu.product) --
+#      82min stuck, 28/28 matching nodes busy.
+#   2. nodeAffinity widened to generic >30GB-memory/Ampere+ -- 178min stuck,
+#      41-44/44 matching nodes busy.
+#   3. Named nvidia.com/a100 extended resource + priorityClassName:
+#      opportunistic (required -- namespace ResourceQuota `a100-limit` hard-
+#      caps requests.nvidia.com/a100 at 0 outside opportunistic/
+#      opportunistic2 priority) -- 133min stuck, flat at 294/294 matching
+#      nodes busy, zero movement across 5 checks.
+# Attempt 4 (>20GB floor) scheduled fast (landed on a 23GB NVIDIA A10) but
+# ran the actual 8-combo sweep: 6/8 OOM'd (75%), both clean completions
+# used ~21-21.2GB of the 23GB card during LoRA training -- a hard ceiling,
+# not noise. Attempt 5 raised the floor to >35000 (35GB) to skip the whole
+# ~23-24GB Ampere-consumer/A10 tier -- stuck pending for 68+ min, flat at
+# "49 Insufficient nvidia.com/gpu" the whole time (cancelled by user, who
+# is separately submitting a real GPU allocation request for this reason).
+#
+# Attempt 6 (this one): back to attempt 3's named nvidia.com/a100 resource
+# + priorityClassName: opportunistic, resubmitted on user's explicit
+# request to let it sit queued for up to 24h while the allocation request
+# above is pending, in case spare/idle A100 cycles free up in that window
+# (per NRP's own docs: opportunistic-tier pods bypass the per-namespace
+# GPU quota and can grab any owner's unused allocation, at the cost of
+# being preemptable at any time with zero notice). Safe to leave running
+# unattended this long: controlled_layer_sweep_nrp.py writes results.json
+# incrementally after every combo, so a mid-sweep preemption only loses
+# whatever single combo was in flight.
+#
+# Added a hostname exclusion after confirming 2 nodes have a persistently
+# bad CUDA driver state (every attempt landing there crashes at
+# cudaGetDeviceCount() with "Error 919: unrecognized error code" before
+# the script does any real work -- see run history, 7+ identical crashes
+# across node-2-2.sdsc.optiputer.net and node-1-4.sdsc.optiputer.net).
+# Each crash is cheap (dies in ~2min, no real GPU time wasted) but it eats
+# retry budget and chance-of-landing-on-a-healthy-node, so excluding them
+# outright. Append more hostnames here if other nodes show the same
+# pattern.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-pilot-14b-a100
+  namespace: gnimpieba-dts-lab
+spec:
+  # High backoffLimit deliberately -- opportunistic-priority pods are
+  # expected to get preempted repeatedly (confirmed: first real attempt
+  # scheduled onto an A100 node then was preempted within seconds, before
+  # the container even started). This lets the Job auto-retry through a
+  # ~24h unattended wait instead of needing a manual resubmit after every
+  # preemption. Each failed attempt costs nothing (no partial GPU time
+  # billed, it never started), so a high limit is free insurance.
+  backoffLimit: 100
+  template:
+    spec:
+      restartPolicy: Never
+      priorityClassName: opportunistic
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: kubernetes.io/hostname
+                    operator: NotIn
+                    values:
+                      - node-2-2.sdsc.optiputer.net
+                      - node-1-4.sdsc.optiputer.net
+      containers:
+        - name: pilot-14b
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/pilot-14b-a100
+              exec > >(tee -a /results/pilot-14b-a100/run.log) 2>&1
+              nvidia-smi --query-gpu=name,memory.total --format=csv
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              python -u -m src.ttt.controlled_layer_sweep_nrp \
+                --selected_tasks /code/src/perturb/selected_tasks_pilot4.json \
+                --output_dir /results/pilot-14b-a100 \
+                --base_model Qwen/Qwen2.5-14B-Instruct \
+                --use_4bit \
+                --epochs 2 \
+                --learning_rate 5e-5 \
+                --max_new_tokens 3000 \
+                --max_seconds_per_call 180 \
+                --selection poe
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: HF_HOME, value: "/hf-cache"}
+          resources:
+            requests: {cpu: "8", memory: 40Gi, nvidia.com/a100: "1", ephemeral-storage: 40Gi}
+            limits: {cpu: "8", memory: 40Gi, nvidia.com/a100: "1", ephemeral-storage: 50Gi}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: hf-cache, mountPath: /hf-cache}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        # emptyDir, not a PVC -- same reasoning as the 7B jobs (repeated
+        # multi-hour stalls on rook-ceph-block). Bigger than the 7B jobs'
+        # 25Gi since the 14B fp16 checkpoint downloaded before 4-bit
+        # quantization is roughly 2x the 7B's ~15GB.
+        - name: hf-cache
+          emptyDir: {sizeLimit: 45Gi}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-results-pvc}

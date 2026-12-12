@@ -53,9 +53,10 @@ spec:
                 --max_new_tokens 512
           env:
             - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
-            # Cache HF Hub downloads on the checkpoints PVC so a retry (backoffLimit)
-            # doesn't re-download the ~15GB base model.
-            - {name: HF_HOME, value: "/checkpoints/hf_cache"}
+            # emptyDir, not the checkpoints PVC -- a retry (backoffLimit) just
+            # re-downloads the ~15GB base model from the HF Hub (~15-20min,
+            # bounded) rather than risking another multi-hour PVC read stall.
+            - {name: HF_HOME, value: "/hf-cache"}
             # eee78d87: smallest-grid eval task (6x6 in, 16x16 out) per
             # annotations/arc_agi2_eval_annotations.csv -- picked specifically
             # to keep this a cheap plumbing smoke test. The first attempt
@@ -67,16 +68,18 @@ spec:
             - {name: TASK_ID, value: "eee78d87"}
             - {name: BASE_MODEL, value: "Qwen/Qwen2.5-7B-Instruct"}
           resources:
-            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
-            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 20Gi}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 30Gi}
           volumeMounts:
             - {name: code, mountPath: /code, readOnly: true}
-            - {name: checkpoints, mountPath: /checkpoints}
+            - {name: hf-cache, mountPath: /hf-cache}
             - {name: results, mountPath: /results}
       volumes:
         - name: code
           persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
-        - name: checkpoints
-          persistentVolumeClaim: {claimName: arc-agi2-checkpoints-pvc}
+        # emptyDir, not a PVC -- model cache moved off network storage after
+        # repeated multi-hour stalls on rook-ceph-block (see arc-agi2-pvc.yaml).
+        - name: hf-cache
+          emptyDir: {sizeLimit: 25Gi}
         - name: results
           persistentVolumeClaim: {claimName: arc-agi2-results-pvc}

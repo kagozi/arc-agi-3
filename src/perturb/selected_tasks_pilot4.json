@@ -1,0 +1,39 @@
+{
+  "0d3d703e": {
+    "context_dependent_heuristic": false,
+    "grid_checkpoint_steps": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "program_depth": 4
+  },
+  "1e0a9b12": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      2,
+      8,
+      9
+    ],
+    "program_depth": 3
+  },
+  "2013d3e2": {
+    "context_dependent_heuristic": false,
+    "grid_checkpoint_steps": [
+      27,
+      28,
+      29
+    ],
+    "program_depth": 3
+  },
+  "27a28665": {
+    "context_dependent_heuristic": true,
+    "grid_checkpoint_steps": [
+      27,
+      30,
+      39
+    ],
+    "program_depth": 3
+  }
+}

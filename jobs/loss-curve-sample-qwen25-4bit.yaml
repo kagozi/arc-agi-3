@@ -45,21 +45,23 @@ spec:
                 --learning_rate 5e-5 \
                 --max_new_tokens 3000 \
                 --max_seconds_per_call 180 \
-                --tta
+                --selection poe
           env:
             - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
-            - {name: HF_HOME, value: "/checkpoints/hf_cache"}
+            - {name: HF_HOME, value: "/hf-cache"}
           resources:
-            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
-            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 20Gi}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 30Gi}
           volumeMounts:
             - {name: code, mountPath: /code, readOnly: true}
-            - {name: checkpoints, mountPath: /checkpoints}
+            - {name: hf-cache, mountPath: /hf-cache}
             - {name: results, mountPath: /results}
       volumes:
         - name: code
           persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
-        - name: checkpoints
-          persistentVolumeClaim: {claimName: arc-agi2-checkpoints-pvc}
+        # emptyDir, not a PVC -- model cache moved off network storage after
+        # repeated multi-hour stalls on rook-ceph-block (see arc-agi2-pvc.yaml).
+        - name: hf-cache
+          emptyDir: {sizeLimit: 25Gi}
         - name: results
           persistentVolumeClaim: {claimName: arc-agi2-results-pvc}

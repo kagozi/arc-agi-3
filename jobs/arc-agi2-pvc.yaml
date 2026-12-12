@@ -6,14 +6,26 @@
 # Then upload this repo's code and data onto arc-agi2-code-pvc via a
 # throwaway pod + kubectl cp (same pattern agent-failure-rft uses for its
 # PVCs) -- see jobs/README.md for the exact commands.
-
+#
+# code-pvc is RWX (rook-cephfs), not RWO (rook-ceph-block) like the others --
+# found empirically that a job actively holding the RWO code PVC blocks any
+# throwaway upload pod from mounting it on another node ("Multi-Attach
+# error"), forcing a job kill just to push a code fix. Code is tiny (a few
+# hundred KB), so CephFS's concurrent-access overhead doesn't matter here the
+# way it would for the model cache (see train_single_task.py's job yamls:
+# the ~14GB model cache was moved OFF a PVC entirely, to emptyDir, after
+# repeated multi-hour read stalls on rook-ceph-block under cluster
+# contention -- RBD block storage, despite being the normally-faster choice
+# for this I/O pattern, kept stalling unpredictably; a cold HF Hub download
+# (~15-20min, bounded) turned out more reliable than the "cached" PVC read).
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: arc-agi2-code-pvc
   namespace: gnimpieba-dts-lab
 spec:
-  accessModes: ["ReadWriteOnce"]
+  accessModes: ["ReadWriteMany"]
+  storageClassName: rook-cephfs
   resources:
     requests:
       storage: 5Gi
@@ -21,18 +33,31 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: arc-agi2-checkpoints-pvc
+  name: arc-agi2-results-pvc
   namespace: gnimpieba-dts-lab
 spec:
   accessModes: ["ReadWriteOnce"]
   resources:
     requests:
-      storage: 30Gi
+      storage: 5Gi
 ---
+# Dedicated results PVC for one-off/pilot jobs that run CONCURRENTLY with a
+# long sweep already holding arc-agi2-results-pvc (RWO). Found empirically
+# 2026-12-02: arc-agi2-priming-pilot got stuck in ContainerCreating for 14h
+# with zero visible events (event history had expired) -- the real cause,
+# found via `kubectl describe pod`, was a silent "FailedAttachVolume:
+# Multi-Attach error" against arc-agi2-results-pvc, already attached
+# elsewhere by the actively-running controlled-layer sweep. RWO allows only
+# one NODE to attach a volume at a time, not one pod -- a second job on a
+# different node just hangs forever waiting, with no retry/backoff signal
+# visible from `kubectl get pods`. Rather than migrate the main results PVC
+# to RWX mid-sweep (risking the in-progress controlled-layer results it's
+# actively writing), give pilot/one-off jobs their own small RWO PVC so they
+# never contend with a long-running sweep's volume attachment.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: arc-agi2-results-pvc
+  name: arc-agi2-priming-results-pvc
   namespace: gnimpieba-dts-lab
 spec:
   accessModes: ["ReadWriteOnce"]

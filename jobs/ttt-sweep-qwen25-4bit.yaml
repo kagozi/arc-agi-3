@@ -27,6 +27,18 @@
 # Prereqs: same PVCs as the other jobs (jobs/arc-agi2-pvc.yaml), code +
 # eval data + annotations re-uploaded onto arc-agi2-code-pvc (see
 # jobs/README.md).
+#
+# Uses arc_agi2_eval_annotations_baseline24.csv (NOT the full 120-task
+# annotations file) -- annotation coverage grew to all 120 tasks after the
+# baseline run (results/baseline-eval-qwen25/results.json) was already
+# computed on just 24. Pointing this sweep at the full file would silently
+# break the before/after comparison (no baseline for the other 96) and
+# balloon runtime from ~8-18h to 40-90h+. The filtered CSV is the exact
+# 24 task_ids present in that baseline file, nothing more.
+#
+# --tta added after validating the TTA pipeline + loss_history logging end
+# to end on loss-curve-sample-qwen25-4bit.yaml (3/3 tasks ran clean, 6-7/7
+# views used per test pair, no silent skips).
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -51,34 +63,37 @@ spec:
           args:
             - |
               set -euo pipefail
-              mkdir -p /results/ttt-sweep-qwen25-4bit
-              exec > >(tee -a /results/ttt-sweep-qwen25-4bit/run.log) 2>&1
+              mkdir -p /results/ttt-sweep-qwen25-4bit-poe
+              exec > >(tee -a /results/ttt-sweep-qwen25-4bit-poe/run.log) 2>&1
               pip install --no-cache-dir -r /code/requirements.txt
               cd /code
               python -u -m src.ttt.ttt_sweep_nrp \
-                --annotations_csv /code/annotations/arc_agi2_eval_annotations.csv \
+                --annotations_csv /code/annotations/arc_agi2_eval_annotations_baseline24.csv \
                 --eval_dir /code/data/arc_agi_2/evaluation \
-                --output_dir /results/ttt-sweep-qwen25-4bit \
+                --output_dir /results/ttt-sweep-qwen25-4bit-poe \
                 --base_model Qwen/Qwen2.5-7B-Instruct \
                 --use_4bit \
                 --epochs 2 \
                 --learning_rate 5e-5 \
                 --max_new_tokens 3000 \
-                --max_seconds_per_call 180
+                --max_seconds_per_call 180 \
+                --selection poe
           env:
             - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
-            - {name: HF_HOME, value: "/checkpoints/hf_cache"}
+            - {name: HF_HOME, value: "/hf-cache"}
           resources:
-            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
-            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1"}
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 20Gi}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 30Gi}
           volumeMounts:
             - {name: code, mountPath: /code, readOnly: true}
-            - {name: checkpoints, mountPath: /checkpoints}
+            - {name: hf-cache, mountPath: /hf-cache}
             - {name: results, mountPath: /results}
       volumes:
         - name: code
           persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
-        - name: checkpoints
-          persistentVolumeClaim: {claimName: arc-agi2-checkpoints-pvc}
+        # emptyDir, not a PVC -- model cache moved off network storage after
+        # repeated multi-hour stalls on rook-ceph-block (see arc-agi2-pvc.yaml).
+        - name: hf-cache
+          emptyDir: {sizeLimit: 25Gi}
         - name: results
           persistentVolumeClaim: {claimName: arc-agi2-results-pvc}

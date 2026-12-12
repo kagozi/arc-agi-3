@@ -1,0 +1,91 @@
+# Baseline + per-task LoRA TTT (Product-of-Experts selection) on the
+# 14-task shallow/context-independent subset of the ARC-AGI-2 public
+# evaluation set (depth_bucket in {1,2} OR context_dependent == "no").
+#
+# Why this subset: the original 24-task TTT-evaluated subset (see
+# arc_agi2_eval_annotations_baseline24.csv) is entirely depth 3-4 and
+# 0/22 under both majority-vote and Product-of-Experts selection --
+# consistent with, not contradicting, the controlled-layer result (RE-ARC
+# depth ladder, see controlled-layer-sweep-qwen25-4bit.yaml), which shows
+# TTT's absolute gain is already small at matched deep depth. Now that all
+# 120 ARC-AGI-2 eval tasks are annotated, we know the benchmark's public
+# eval set contains no depth-1 task and only 6 depth-2 + 8
+# context-independent tasks total (14 unique after dedup) -- this job runs
+# on exactly that 14-task subset, the only shallow/context-independent
+# comparison point this benchmark's public eval set affords, to test
+# whether the controlled layer's depth-sensitivity trend (larger TTT gain
+# at shallow depth) replicates on genuinely out-of-distribution ARC-AGI-2
+# tasks rather than only our own RE-ARC substrate.
+#
+# Combines baseline (bf16, no TTT) + TTT sweep (4-bit, PoE selection) in one
+# job to minimize NRP's shared-GPU-queue wait overhead, following
+# jobs/priming-pilot-qwen25-4bit.yaml's precedent for small, two-step runs.
+#
+# Prereqs: same PVCs as the other jobs (jobs/arc-agi2-pvc.yaml), code + eval
+# data + annotations/arc_agi2_eval_annotations_shallow14.csv re-uploaded
+# onto arc-agi2-code-pvc (see jobs/README.md).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-shallow14-sweep-qwen25-4bit
+  namespace: gnimpieba-dts-lab
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: nvidia.com/gpu.memory, operator: Gt, values: ["20000"]}
+                  - {key: nvidia.com/gpu.compute.major, operator: Gt, values: ["7"]}
+      containers:
+        - name: shallow14-sweep
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/shallow14-sweep
+              exec > >(tee -a /results/shallow14-sweep/run.log) 2>&1
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              echo "=== Step 1: zero-shot baseline (bf16) ==="
+              python -u -m src.ttt.baseline_eval_nrp \
+                --annotations_csv /code/annotations/arc_agi2_eval_annotations_shallow14.csv \
+                --eval_dir /code/data/arc_agi_2/evaluation \
+                --output_dir /results/shallow14-sweep/baseline \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --max_new_tokens 3000 \
+                --selection greedy
+              echo "=== Step 2: per-task TTT, Product-of-Experts selection (4-bit) ==="
+              python -u -m src.ttt.ttt_sweep_nrp \
+                --annotations_csv /code/annotations/arc_agi2_eval_annotations_shallow14.csv \
+                --eval_dir /code/data/arc_agi_2/evaluation \
+                --output_dir /results/shallow14-sweep/ttt_poe \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --epochs 2 \
+                --learning_rate 5e-5 \
+                --max_new_tokens 3000 \
+                --max_seconds_per_call 180 \
+                --selection poe
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: HF_HOME, value: "/hf-cache"}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 20Gi}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 30Gi}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: hf-cache, mountPath: /hf-cache}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        - name: hf-cache
+          emptyDir: {sizeLimit: 25Gi}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-results-pvc}

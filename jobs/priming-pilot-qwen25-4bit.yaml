@@ -1,0 +1,91 @@
+# Pilot validation of the scaled-down RE-ARC priming fine-tune (added
+# 2026-12-01, see CLAUDE.md's scope update and src/ttt/prime_finetune.py's
+# docstring for the full "why"). Runs two steps in one job:
+#   1. Prime a fresh LoRA on 40 RE-ARC task families (NOT the 46 selected
+#      for the controlled-layer depth ladder -- excluded via
+#      --selected_tasks to avoid leaking depth-ladder content), 2 instances
+#      per family, 1 epoch, LoRA rank 64. A deliberately small pilot, not a
+#      reproduction of the reference paper's 98 GPU-hour/8B/8xH100 run.
+#   2. Immediately eval the primed (but not yet per-task-TTT'd) model,
+#      greedy decoding, on fast_annotations.csv's 3 known-fast ARC-AGI-2
+#      eval tasks -- the same 3 tasks loss-curve-sample-qwen25-4bit.yaml
+#      already validated the infra on. Zero-shot Qwen2.5-7B-Instruct scored
+#      0/N on these; if priming alone doesn't move this at all, that's a
+#      real signal to look harder before committing to a larger priming run
+#      or the full TTT sweep re-run.
+#
+# Prereqs: same PVCs as the other jobs (jobs/arc-agi2-pvc.yaml), code +
+# eval data + annotations + re_arc upstream files re-uploaded onto
+# arc-agi2-code-pvc (see jobs/README.md).
+#
+# Uses its OWN results PVC (arc-agi2-priming-results-pvc), not the shared
+# arc-agi2-results-pvc -- found empirically 2026-12-02: this job got stuck
+# in ContainerCreating for 14h with a silent "Multi-Attach error" against
+# the shared RWO results PVC while the controlled-layer sweep was actively
+# holding it on a different node. See arc-agi2-pvc.yaml's comment.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-priming-pilot
+  namespace: gnimpieba-dts-lab
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: nvidia.com/gpu.memory, operator: Gt, values: ["20000"]}
+                  - {key: nvidia.com/gpu.compute.major, operator: Gt, values: ["7"]}
+      containers:
+        - name: priming-pilot
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/priming-pilot
+              exec > >(tee -a /results/priming-pilot/run.log) 2>&1
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              echo "=== Step 1: priming fine-tune ==="
+              python -u -m src.ttt.prime_finetune \
+                --selected_tasks /code/src/perturb/selected_tasks.json \
+                --n_families 40 \
+                --n_instances_per_family 2 \
+                --output_dir /results/priming-pilot \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --lora_rank 64 \
+                --epochs 1 \
+                --learning_rate 5e-5
+              echo "=== Step 2: eval primed model (no per-task TTT yet) ==="
+              python -u -m src.ttt.baseline_eval_nrp \
+                --annotations_csv /code/annotations/fast_annotations.csv \
+                --eval_dir /code/data/arc_agi_2/evaluation \
+                --output_dir /results/priming-pilot-eval \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --primer_adapter_path /results/priming-pilot/primed_adapter \
+                --max_new_tokens 3000 \
+                --selection greedy
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: HF_HOME, value: "/hf-cache"}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 20Gi}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 30Gi}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: hf-cache, mountPath: /hf-cache}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        - name: hf-cache
+          emptyDir: {sizeLimit: 25Gi}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-priming-results-pvc}

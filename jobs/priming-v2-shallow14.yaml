@@ -1,0 +1,114 @@
+# Scaled-up RE-ARC priming fine-tune (v2), tested against the 14-task
+# shallow/context-independent ARC-AGI-2 subset where Product-of-Experts
+# selection alone (no priming) still showed 0/19 baseline and 0/11 after
+# TTT (see jobs/shallow14-sweep-qwen25-4bit.yaml and the paper's
+# Section V-A/V-B). The pilot priming run (jobs/priming-pilot-qwen25-4bit.yaml:
+# 40 families, 2 instances each, only 22 examples survived the token-length
+# filter, 1 epoch, rank 64) showed no lift at that scale -- too small to be
+# informative either way. This run scales up by ~4x on every axis still
+# within the existing 1-GPU/Qwen2.5-7B/4-bit NRP profile (not attempting the
+# reference paper's 98 GPU-hour/8xH100/400-family run):
+#   - 150 of the 354 non-controlled-layer RE-ARC families (vs. 40)
+#   - 3 instances per family (vs. 2) -> ~450 generated examples before
+#     the length filter (vs. ~79)
+#   - LoRA rank 128 (matching per-task TTT's own rank, vs. 64)
+#   - 2 epochs (vs. 1)
+#
+# Runs three steps in one job:
+#   1. prime_finetune.py -- the scaled-up priming fine-tune.
+#   2. baseline_eval_nrp.py with --primer_adapter_path, greedy selection,
+#      on the 14-task shallow/context-independent subset -- isolates
+#      priming's own effect (no per-task TTT yet).
+#   3. ttt_sweep_nrp.py with --primer_adapter_path AND --selection poe,
+#      same subset -- the full combined pipeline (priming + per-task TTT
+#      + Product-of-Experts), to test whether priming is the missing piece
+#      for this out-of-distribution layer where PoE alone did not move the
+#      needle.
+#
+# Uses its own results PVC (arc-agi2-priming-results-pvc), same reasoning
+# as the v1 pilot: avoids Multi-Attach conflicts with any other job
+# concurrently holding the shared arc-agi2-results-pvc.
+#
+# Prereqs: same PVCs as the other jobs (jobs/arc-agi2-pvc.yaml), code +
+# eval data + annotations (including
+# arc_agi2_eval_annotations_shallow14.csv) + re_arc upstream files
+# re-uploaded onto arc-agi2-code-pvc (see jobs/README.md).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: arc-agi2-priming-v2-shallow14
+  namespace: gnimpieba-dts-lab
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - {key: nvidia.com/gpu.memory, operator: Gt, values: ["20000"]}
+                  - {key: nvidia.com/gpu.compute.major, operator: Gt, values: ["7"]}
+      containers:
+        - name: priming-v2
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel
+          command: [/bin/bash, -c]
+          args:
+            - |
+              set -euo pipefail
+              mkdir -p /results/priming-v2
+              exec > >(tee -a /results/priming-v2/run.log) 2>&1
+              pip install --no-cache-dir -r /code/requirements.txt
+              cd /code
+              echo "=== Step 1: scaled-up priming fine-tune ==="
+              python -u -m src.ttt.prime_finetune \
+                --selected_tasks /code/src/perturb/selected_tasks.json \
+                --n_families 150 \
+                --n_instances_per_family 3 \
+                --output_dir /results/priming-v2 \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --lora_rank 128 \
+                --epochs 2 \
+                --learning_rate 5e-5
+              echo "=== Step 2: baseline eval with primer, greedy (shallow14) ==="
+              python -u -m src.ttt.baseline_eval_nrp \
+                --annotations_csv /code/annotations/arc_agi2_eval_annotations_shallow14.csv \
+                --eval_dir /code/data/arc_agi_2/evaluation \
+                --output_dir /results/priming-v2/baseline_primed \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --primer_adapter_path /results/priming-v2/primed_adapter \
+                --max_new_tokens 3000 \
+                --selection greedy
+              echo "=== Step 3: per-task TTT + PoE on top of primer (shallow14) ==="
+              python -u -m src.ttt.ttt_sweep_nrp \
+                --annotations_csv /code/annotations/arc_agi2_eval_annotations_shallow14.csv \
+                --eval_dir /code/data/arc_agi_2/evaluation \
+                --output_dir /results/priming-v2/ttt_poe_primed \
+                --base_model Qwen/Qwen2.5-7B-Instruct \
+                --use_4bit \
+                --primer_adapter_path /results/priming-v2/primed_adapter \
+                --epochs 2 \
+                --learning_rate 5e-5 \
+                --max_new_tokens 3000 \
+                --max_seconds_per_call 180 \
+                --selection poe
+          env:
+            - {name: PYTORCH_CUDA_ALLOC_CONF, value: "expandable_segments:True"}
+            - {name: HF_HOME, value: "/hf-cache"}
+          resources:
+            requests: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 20Gi}
+            limits: {cpu: "4", memory: 32Gi, nvidia.com/gpu: "1", ephemeral-storage: 30Gi}
+          volumeMounts:
+            - {name: code, mountPath: /code, readOnly: true}
+            - {name: hf-cache, mountPath: /hf-cache}
+            - {name: results, mountPath: /results}
+      volumes:
+        - name: code
+          persistentVolumeClaim: {claimName: arc-agi2-code-pvc}
+        - name: hf-cache
+          emptyDir: {sizeLimit: 25Gi}
+        - name: results
+          persistentVolumeClaim: {claimName: arc-agi2-priming-results-pvc}
