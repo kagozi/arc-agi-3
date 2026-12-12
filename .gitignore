@@ -23,10 +23,11 @@ checkpoints/
 *.safetensors
 *.pt
 
-# Paper build artifacts
-paper/*.aux
-paper/*.log
-paper/*.out
-paper/*.pdf
-paper/*.bbl
-paper/*.blg
+# Local manuscript and presentation assets
+/paper/
+/paper_overleaf.zip
+/presentations/
+/paper_support/*
+!/paper_support/figures/
+/paper_support/figures/*
+!/paper_support/figures/*.py

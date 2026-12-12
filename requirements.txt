@@ -7,3 +7,4 @@ accelerate==1.15.0
 datasets==5.1.0
 bitsandbytes==0.50.2
 numpy
+matplotlib
