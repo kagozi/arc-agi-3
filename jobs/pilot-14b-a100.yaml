@@ -47,7 +47,6 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: arc-agi2-pilot-14b-a100
-  namespace: gnimpieba-dts-lab
 spec:
   # High backoffLimit deliberately -- opportunistic-priority pods are
   # expected to get preempted repeatedly (confirmed: first real attempt

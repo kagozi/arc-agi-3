@@ -11,7 +11,6 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: arc-agi2-loss-curve-sample
-  namespace: gnimpieba-dts-lab
 spec:
   backoffLimit: 1
   template:

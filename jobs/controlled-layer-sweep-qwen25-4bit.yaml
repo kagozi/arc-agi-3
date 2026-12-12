@@ -18,7 +18,6 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: arc-agi2-controlled-layer-sweep-qwen25-4bit
-  namespace: gnimpieba-dts-lab
 spec:
   backoffLimit: 1
   template:

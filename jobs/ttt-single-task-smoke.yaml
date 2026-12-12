@@ -6,10 +6,10 @@
 # profile this mirrors).
 #
 # Prereqs (see jobs/README.md for exact commands):
-#   1. kubectl apply -f jobs/arc-agi2-pvc.yaml
+#   1. kubectl --namespace="${NRP_NAMESPACE:?Set NRP_NAMESPACE in .env}" apply -f jobs/arc-agi2-pvc.yaml
 #   2. Upload src/, requirements.txt, and one task JSON onto
 #      arc-agi2-code-pvc via a throwaway pod + kubectl cp.
-#   3. kubectl apply -f jobs/ttt-single-task-smoke.yaml
+#   3. kubectl --namespace="${NRP_NAMESPACE:?Set NRP_NAMESPACE in .env}" apply -f jobs/ttt-single-task-smoke.yaml
 #
 # Downloads Qwen2.5-7B-Instruct from the HF Hub at container start -- needs
 # egress to huggingface.co from the pod (unlike the final Kaggle submission
@@ -19,7 +19,6 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: arc-agi2-ttt-single-task-smoke
-  namespace: gnimpieba-dts-lab
 spec:
   backoffLimit: 2
   template:

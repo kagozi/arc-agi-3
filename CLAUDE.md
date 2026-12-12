@@ -30,7 +30,7 @@ This is a **separate parallel research track** from the
 `agent-failure-rft` PhD roadmap (OSWorld failure taxonomy → GRPO grounding
 RFT → learned verifier → scale/safety) in the sibling directory
 `../agent-failure-rft`. They share only:
-- The NRP namespace (`gnimpieba-dts-lab`).
+- The NRP namespace (set `NRP_NAMESPACE` in the local `.env`).
 - Proven job-submission conventions (k8s Job YAML patterns, pinned library
   versions) — see `../agent-failure-rft/jobs/*.yaml` for reference, especially
   `grpo-static-eval.yaml` and `ai-grounding-sft-v2-wide.yaml`.
@@ -53,7 +53,7 @@ result — that's the paper's thesis.
 ## Compute
 
 National Research Platform (NRP, nrp.ai), free NSF-funded shared Kubernetes
-GPU cluster, namespace `gnimpieba-dts-lab`. Confirmed working profile (from
+GPU cluster, using the namespace set by `NRP_NAMESPACE`. Confirmed working profile (from
 `agent-failure-rft/jobs/*.yaml`): 1x GPU, `nvidia.com/gpu.memory > 20000`
 (>20GB), `nvidia.com/gpu.compute.major > 7` (Ampere+), on
 `pytorch/pytorch:2.8.0-cuda12.8-cudnn9-devel`, with

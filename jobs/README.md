@@ -1,8 +1,19 @@
 # Running the TTT smoke test on NRP
 
+From the repository root, set `NRP_NAMESPACE` in your local `.env` using
+[.env.example](../.env.example) as a template. Load it into your shell before
+running the commands below:
+
+```bash
+source ./.env
+: "${NRP_NAMESPACE:?Set NRP_NAMESPACE in .env}"
+```
+
+Use `kubectl --namespace="$NRP_NAMESPACE"` for any manifest in this folder.
+
 1. Create the PVCs (once):
    ```bash
-   kubectl apply -f jobs/arc-agi2-pvc.yaml
+   kubectl --namespace="$NRP_NAMESPACE" apply -f jobs/arc-agi2-pvc.yaml
    ```
 
 2. Upload code + the one task file onto `arc-agi2-code-pvc`, via a
@@ -10,30 +21,30 @@
    comment -- PVCs aren't directly writable from your laptop, so you copy
    through a pod that mounts it):
    ```bash
-   kubectl run -n gnimpieba-dts-lab pvc-loader --image=busybox --restart=Never \
+   kubectl run --namespace="$NRP_NAMESPACE" pvc-loader --image=busybox --restart=Never \
      --overrides='{"spec":{"containers":[{"name":"pvc-loader","image":"busybox","command":["sleep","3600"],"volumeMounts":[{"name":"code","mountPath":"/code"}]}],"volumes":[{"name":"code","persistentVolumeClaim":{"claimName":"arc-agi2-code-pvc"}}]}}'
-   kubectl wait -n gnimpieba-dts-lab --for=condition=Ready pod/pvc-loader --timeout=60s
+   kubectl wait --namespace="$NRP_NAMESPACE" --for=condition=Ready pod/pvc-loader --timeout=60s
 
-   kubectl cp -n gnimpieba-dts-lab src pvc-loader:/code/src
-   kubectl cp -n gnimpieba-dts-lab requirements.txt pvc-loader:/code/requirements.txt
-   kubectl cp -n gnimpieba-dts-lab data/arc_agi_2/_upstream/data/evaluation \
+   kubectl cp --namespace="$NRP_NAMESPACE" src pvc-loader:/code/src
+   kubectl cp --namespace="$NRP_NAMESPACE" requirements.txt pvc-loader:/code/requirements.txt
+   kubectl cp --namespace="$NRP_NAMESPACE" data/arc_agi_2/_upstream/data/evaluation \
      pvc-loader:/code/data/arc_agi_2/evaluation
 
-   kubectl delete -n gnimpieba-dts-lab pod pvc-loader
+   kubectl delete --namespace="$NRP_NAMESPACE" pod pvc-loader
    ```
 
 3. Submit the smoke-test job:
    ```bash
-   kubectl apply -f jobs/ttt-single-task-smoke.yaml
-   kubectl get -n gnimpieba-dts-lab jobs arc-agi2-ttt-single-task-smoke --watch
+   kubectl --namespace="$NRP_NAMESPACE" apply -f jobs/ttt-single-task-smoke.yaml
+   kubectl get --namespace="$NRP_NAMESPACE" jobs arc-agi2-ttt-single-task-smoke --watch
    ```
 
 4. Check results once it completes:
    ```bash
-   kubectl run -n gnimpieba-dts-lab results-reader --image=busybox --restart=Never \
+   kubectl run --namespace="$NRP_NAMESPACE" results-reader --image=busybox --restart=Never \
      --overrides='{"spec":{"containers":[{"name":"results-reader","image":"busybox","command":["sleep","600"],"volumeMounts":[{"name":"results","mountPath":"/results"}]}],"volumes":[{"name":"results","persistentVolumeClaim":{"claimName":"arc-agi2-results-pvc"}}]}}'
-   kubectl cp -n gnimpieba-dts-lab results-reader:/results/ttt-smoke ./results/ttt-smoke
-   kubectl delete -n gnimpieba-dts-lab pod results-reader
+   kubectl cp --namespace="$NRP_NAMESPACE" results-reader:/results/ttt-smoke ./results/ttt-smoke
+   kubectl delete --namespace="$NRP_NAMESPACE" pod results-reader
    cat results/ttt-smoke/0934a4d8/result.json
    ```
 
